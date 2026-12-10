@@ -219,7 +219,6 @@
 .tag {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
   border: 1px solid var(--tag-border, var(--color-line));
   border-radius: 6px;
   background: var(--tag-bg, var(--color-bg));
@@ -229,14 +228,6 @@
   line-height: 1.2;
   color: var(--tag-text, var(--color-muted));
   white-space: nowrap;
-}
-.tag::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  flex-shrink: 0;
-  border-radius: 999px;
-  background: var(--tag-dot, currentColor);
 }
 .tag--filter {
   cursor: pointer;
@@ -256,9 +247,6 @@
   background: var(--tag-text);
   border-color: var(--tag-text);
   color: var(--color-bg);
-}
-.tag--filter[aria-pressed='true']::before {
-  background: var(--color-bg);
 }
 
 .dot {

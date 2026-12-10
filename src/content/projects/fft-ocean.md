@@ -15,23 +15,25 @@ links: []
 
 ## Overview
 
-A real-time ocean built from an FFT wave spectrum instead of a hand-authored water shader. The goal
-is water that behaves like water at different scales: small ripples, long swells, and light that
-responds to the surface instead of a scrolling normal map.
+A real-time ocean shader that generates its waves with the Philips spectrum and an FFT. The spectrum
+describes the wave energy, and the FFT turns it into a moving surface with small ripples and long
+swells instead of a hand-authored normal map.
 
 This is my current technical showcase and the project I'm actively working on.
 
-## What's working
+## What it does
 
-- The base simulation runs and produces a moving wave surface from the spectrum
-- Wave scale and wind parameters can be tuned without rebuilding the scene
-- The surface holds up when the camera moves between close-up and wide shots
+- **Realistic waves** generated from the Philips spectrum and FFT
+- **Interactivity** so the water reacts to objects in the scene
+- **Foam** around disturbances and breaking waves
+- **Buoyancy** so objects float and follow the surface
+- **Boat wakes** left behind by moving boats
 
 ## What's next
 
-- Lighting and foam that read correctly from a low camera angle
+- Lighting that responds to the actual wave normals
 - Performance work at higher grid resolutions
-- A proper before/after capture so the difference is visible on the project page
+- A proper capture so the project page shows the result
 
 ## Why this project
 

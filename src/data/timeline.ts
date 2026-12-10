@@ -56,7 +56,7 @@ export const timeline: Milestone[] = [
     date: '2026-02-01',
     title: 'FFT Ocean',
     type: 'project',
-    body: 'Real-time ocean from an FFT wave spectrum. Still in progress.',
+    body: 'Real-time ocean using the Philips spectrum and FFT, with foam, buoyancy and boat wakes.',
     project: 'fft-ocean',
   },
 ];
