@@ -9,11 +9,18 @@ const { items } = Astro.props;
 
 const sorted = [...items].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
-const format = (iso: string) => {
-  const date = new Date(iso);
+const format = (item: Milestone) => {
+  const date = new Date(item.date);
+  const monthYear = date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+  const year = date.getFullYear().toString();
+  const startLabel = item.showMonth === false ? year : monthYear;
+  const endLabel = item.endDate
+    ? new Date(item.endDate).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' })
+    : null;
+
   return {
-    label: date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }),
-    iso,
+    label: endLabel ? `${startLabel} to ${endLabel}` : startLabel,
+    iso: item.date,
   };
 };
 ---
@@ -159,7 +166,7 @@ const format = (iso: string) => {
   <ol class="tree-list">
     {
       sorted.map((item, i) => {
-        const { label, iso } = format(item.date);
+        const { label, iso } = format(item);
         return (
           <li class="tree-item" data-side={i % 2 === 0 ? 'left' : 'right'}>
             <svg class="tree-branch" viewBox="0 0 150 110" aria-hidden="true">
@@ -189,7 +196,7 @@ const format = (iso: string) => {
                 </svg>
               </div>
               <h3>{item.title}</h3>
-              <p>{item.body}</p>
+              {item.body && <p>{item.body}</p>}
               {item.project && (
                 <a class="tree-btn" href={`/projects/${item.project}/`}>
                   View project

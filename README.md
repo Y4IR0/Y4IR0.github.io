@@ -76,6 +76,7 @@ Create `src/content/projects/my-project.md`:
 title: My Project
 summary: One sentence for the card.
 date: 2026-02-01
+# endDate: 2026-03-15   # optional, shows a date range
 featured: true
 role: Gameplay programmer
 team: 4 people
@@ -93,7 +94,8 @@ Markdown body.
 ```
 
 Only the month is shown on the site, but `date` still needs a full ISO value for sorting. Set the day
-to `01`. Covers, galleries, project pages, the sitemap and the feed update automatically.
+to `01`. An optional `endDate` shows a range, as used by FFT Ocean and The Last Witch Trial. Covers,
+galleries, project pages, the sitemap and the feed update automatically.
 
 ## Adding a feed entry
 

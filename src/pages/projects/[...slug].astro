@@ -17,22 +17,27 @@ interface Props {
 
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, date, role, team, duration, tags, cover, gallery, links } = project.data;
+const { title, summary, date, endDate, role, team, duration, tags, cover, gallery, links } =
+  project.data;
 
-const dateLabel = date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+const startLabel = date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+const endLabel = endDate?.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+const dateLabel = endLabel ? `${startLabel} to ${endLabel}` : startLabel;
+const metaDescription = summary || `${title}, a project by Yairo Klarenbeek.`;
+const hasBody = Boolean(project.body?.trim());
 const theme = themeStyle(project.id);
 ---
 
 <BaseLayout
   title={title}
-  description={summary}
+  description={metaDescription}
   image={cover.src}
   type="article"
   jsonLd={{
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
     name: title,
-    description: summary,
+    description: metaDescription,
     dateCreated: date.toISOString(),
     author: { '@type': 'Person', name: 'Yairo Klarenbeek' },
     keywords: tags.join(', '),
@@ -52,7 +57,7 @@ const theme = themeStyle(project.id);
             {tags.map((tag) => <Tag label={tag} />)}
           </div>
           <h1 class="display mt-4 text-[clamp(2.5rem,6vw,4.75rem)]">{title}</h1>
-          <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{summary}</p>
+          {summary && <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{summary}</p>}
 
           {
             links.length > 0 && (
@@ -115,11 +120,13 @@ const theme = themeStyle(project.id);
       </div>
     </div>
 
-    <section class="wrap grid gap-10 py-12 md:grid-cols-[0.55fr_1.45fr] md:gap-14 md:py-16">
+    {
+      (hasBody || gallery.length > 0) && (
+        <section class="wrap grid gap-10 py-12 md:grid-cols-[0.55fr_1.45fr] md:gap-14 md:py-16">
       <div class="hidden md:block">
         <div class="sticky top-24 rounded-xl bg-surface-2 p-5">
           <p class="text-xs font-extrabold uppercase tracking-[0.14em] text-dim">In short</p>
-          <p class="mt-2 text-sm leading-relaxed text-muted">{summary}</p>
+          {summary && <p class="mt-2 text-sm leading-relaxed text-muted">{summary}</p>}
           <div class="mt-4 tag-row">
             {tags.map((tag) => <Tag label={tag} />)}
           </div>
@@ -127,19 +134,25 @@ const theme = themeStyle(project.id);
       </div>
 
       <div>
-        <div class="prose">
-          <Content />
-        </div>
+        {
+          hasBody && (
+            <div class="prose">
+              <Content />
+            </div>
+          )
+        }
 
         {
           gallery.length > 0 && (
-            <div class="mt-14">
+            <div class={hasBody ? 'mt-14' : ''}>
               <p class="mb-4 text-xs font-extrabold uppercase tracking-[0.14em] text-dim">Gallery</p>
               <Gallery images={gallery} title={title} />
             </div>
           )
         }
       </div>
-    </section>
+        </section>
+      )
+    }
   </div>
 </BaseLayout>

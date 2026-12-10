@@ -1,32 +1,38 @@
 # Remaining content to check
 
-The real project content, CV, ocean image and itch.io artwork are in place. These are the remaining
-unknowns.
+The project pages, CV, ocean image and itch.io artwork are in place. The Last Witch Trial and
+AudioTrace pages are intentionally empty for now.
 
 ## Dates
 
-Only the month is shown on the site. These are estimates and should be corrected:
+Current dates on the site:
 
-- [ ] Timeline: 2016 start, 2023 secondary school, 2024 Saxion, Nov 2024 Star™Cooking,
-      May 2025 Get Me Out, Nov 2025 Fish Trash, Feb 2026 FFT ocean.
-- [ ] Project dates: Star™Cooking (Nov 2024), Get Me Out (May 2025), Fish Trash (Nov 2025),
-      FFT ocean (Feb 2026).
-- [ ] Feed post months.
+- Timeline: 2017 Roblox (year only), 2024 secondary education (year only), Sep 2024 CMGT,
+  Jan 2025 Star™Cooking, Jun to Jul 2026 The Last Witch Trial, Jul 2026 Get Me Out,
+  Sep 2026 Fish Trash, Oct 2026 to Jan 2027 FFT Ocean.
+- Projects: Star™Cooking Jan 2025, The Last Witch Trial Jun to Jul 2026, Get Me Out Jul 2026,
+  Fish Trash Sep 2026, AudioTrace Sep 2026, FFT Ocean Oct 2026 to Jan 2027.
+
+- [ ] Confirm the AudioTrace date (currently taken from the repo creation date, 27 Sep 2026), role,
+      team and duration.
+- [ ] Confirm the exact month for "Started CMGT at Saxion" (currently Sep 2024).
+- [ ] Feed post months are still rough.
 
 ## Content
 
-- [ ] FFT ocean write-up: replace the "what's working / what's next" sections with the real
-      implementation details (technique, stack, performance numbers, screenshots).
-- [ ] Confirm the itch.io links:
-      `file-missing.itch.io/fish-trash`, `aaisuchi.itch.io/get-me-out`,
-      `aaisuchi.itch.io/starcooking`.
-- [ ] Add a GitHub link for the FFT ocean if it is public.
+- [ ] The Last Witch Trial page is empty on purpose. Add text when it is written.
+- [ ] AudioTrace page is empty on purpose. Add text when it is written.
+- [ ] FFT Ocean write-up can be extended with performance numbers and captures.
+- [ ] Confirm all itch.io links, including `aaisuchi.itch.io/the-last-witch-trial`.
+- [ ] Add the FFT Ocean GitHub link if it is public.
 - [ ] Decide whether a LinkedIn URL should be added to `src/data/site.ts`.
 
 ## Images
 
-- [ ] Fish Trash and Star™Cooking only expose one image on itch.io, so they have no gallery. Get Me
-      Out has two screenshots in its gallery.
+- [ ] The Last Witch Trial has four images in its gallery.
+- [ ] AudioTrace uses a generated audio-wave cover. Replace it if the repo gets a real screenshot.
+- [ ] Fish Trash and Star™Cooking only expose one image on itch.io, so they have no gallery.
+      Get Me Out has two screenshots.
 - [ ] Replace the "Photo coming soon" block on `/about/` with a real portrait.
 - [ ] Regenerate `public/og.png` if the name or role changes.
 

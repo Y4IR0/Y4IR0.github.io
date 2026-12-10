@@ -1,7 +1,8 @@
 ---
 title: FFT Ocean
 summary: A real-time ocean shader with realistic and performant wave simulations.
-date: 2026-02-01
+date: 2026-10-01
+endDate: 2027-01-31
 featured: true
 role: Solo developer
 team: Solo

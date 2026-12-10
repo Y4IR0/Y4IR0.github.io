@@ -1,7 +1,7 @@
 ---
 title: Fish Trash
 summary: A fun fishing game with upgrades, a encyclopedia and a turn based combat system.
-date: 2025-11-01
+date: 2026-09-01
 featured: true
 role: Gameplay programmer
 team: 6 students

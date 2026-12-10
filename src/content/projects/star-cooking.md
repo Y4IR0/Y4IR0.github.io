@@ -1,7 +1,7 @@
 ---
 title: Star™Cooking
 summary: "My first multi-week team project: a cooking game where I built almost all of the UI and a data-driven recipe billboard."
-date: 2024-11-01
+date: 2025-01-01
 featured: false
 role: Gameplay programmer
 team: 6 students

@@ -8,6 +8,7 @@ const projects = defineCollection({
       title: z.string(),
       summary: z.string(),
       date: z.coerce.date(),
+      endDate: z.coerce.date().optional(),
       featured: z.boolean().default(false),
       role: z.string(),
       team: z.string().optional(),

@@ -16,6 +16,7 @@ const palette: Record<string, TagColor> = {
   Astro: { bg: '#2b1a29', text: '#f0b6e0', border: '#5c3554', dot: '#e58ac9' },
   Systems: { bg: '#0f2a24', text: '#9fe0c6', border: '#255546', dot: '#63d1a4' },
   UI: { bg: '#291f2f', text: '#e2bdf0', border: '#523e5d', dot: '#c98ce0' },
+  Audio: { bg: '#1c2238', text: '#b9c8ff', border: '#39436b', dot: '#8fa8ff' },
   Game: { bg: '#2b2114', text: '#f0cf9a', border: '#5a4726', dot: '#e0b06a' },
   Jam: { bg: '#2a1a1d', text: '#ffb0b8', border: '#5c3339', dot: '#ff8895' },
 };

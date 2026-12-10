@@ -1,7 +1,7 @@
 ---
 title: Get Me Out
 summary: A multiplayer mobile puzzle game built by six students.
-date: 2025-05-01
+date: 2026-07-01
 featured: false
 role: Gameplay programmer
 team: 6 students

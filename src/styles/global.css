@@ -514,7 +514,7 @@
   position: relative;
   max-width: 1240px;
   margin-inline: auto;
-  padding: 2rem clamp(1.25rem, 4vw, 3.5rem) 19rem;
+  padding: 6rem clamp(1.25rem, 4vw, 3.5rem) 19rem;
 }
 
 .tree-trunk {
@@ -771,7 +771,7 @@
 
 @media (min-width: 768px) {
   .tree-scene {
-    padding-top: 1rem;
+    padding-top: 8rem;
     padding-bottom: 19rem;
   }
   .tree-item {

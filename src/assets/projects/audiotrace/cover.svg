@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Abstract audio waveform and sound rings">
+  <defs>
+    <pattern id="dots" width="56" height="56" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#eef3f0" opacity="0.06"></circle>
+    </pattern>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4fd1c5" stop-opacity="0.28"></stop>
+      <stop offset="1" stop-color="#4fd1c5" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#0b1114"></rect>
+  <rect width="1600" height="1000" fill="url(#dots)"></rect>
+  <circle cx="800" cy="490" r="420" fill="url(#glow)"></circle>
+
+  <g fill="none" stroke="#4fd1c5">
+    <circle cx="800" cy="490" r="400" stroke-opacity="0.1"></circle>
+    <circle cx="800" cy="490" r="300" stroke-opacity="0.16"></circle>
+    <circle cx="800" cy="490" r="200" stroke-opacity="0.22"></circle>
+    <circle cx="800" cy="490" r="110" stroke-opacity="0.35"></circle>
+  </g>
+
+  <g fill="none" stroke="#eef3f0" stroke-width="6" stroke-linecap="round" stroke-opacity="0.85">
+    <path d="M120 490C180 360 240 620 300 490S420 360 480 490 600 620 660 490 780 360 840 490 960 620 1020 490 1140 360 1200 490 1320 620 1380 490 1460 430 1500 490"></path>
+  </g>
+
+  <g fill="#ff6b4a">
+    <circle cx="800" cy="490" r="18"></circle>
+    <circle cx="480" cy="490" r="7"></circle>
+    <circle cx="1120" cy="490" r="7"></circle>
+  </g>
+
+  <g fill="#4fd1c5" opacity="0.55">
+    <rect x="300" y="770" width="10" height="80"></rect>
+    <rect x="330" y="740" width="10" height="110"></rect>
+    <rect x="360" y="790" width="10" height="60"></rect>
+    <rect x="390" y="720" width="10" height="130"></rect>
+    <rect x="420" y="760" width="10" height="90"></rect>
+    <rect x="450" y="700" width="10" height="150"></rect>
+    <rect x="480" y="780" width="10" height="70"></rect>
+    <rect x="510" y="730" width="10" height="120"></rect>
+    <rect x="540" y="800" width="10" height="50"></rect>
+  </g>
+  <g fill="#eef3f0" opacity="0.35">
+    <rect x="1030" y="780" width="10" height="70"></rect>
+    <rect x="1060" y="750" width="10" height="100"></rect>
+    <rect x="1090" y="800" width="10" height="50"></rect>
+    <rect x="1120" y="730" width="10" height="120"></rect>
+    <rect x="1150" y="770" width="10" height="80"></rect>
+    <rect x="1180" y="800" width="10" height="50"></rect>
+    <rect x="1210" y="740" width="10" height="110"></rect>
+    <rect x="1240" y="780" width="10" height="70"></rect>
+  </g>
+</svg>

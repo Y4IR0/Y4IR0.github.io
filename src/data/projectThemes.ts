@@ -40,6 +40,16 @@ const themes: Record<string, ProjectTheme> = {
     line: '#343052',
     lineStrong: '#4f4879',
   },
+  'the-last-witch-trial': {
+    bg: '#0e4600',
+    surface: '#123f05',
+    surface2: '#1b540b',
+    fg: '#fff4e5',
+    muted: '#cfe6c2',
+    accent: '#63c64d',
+    line: '#2f6b24',
+    lineStrong: '#4a8f3a',
+  },
 };
 
 export const projectTheme = (slug: string): ProjectTheme | undefined => themes[slug];
