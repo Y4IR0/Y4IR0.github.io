@@ -10,7 +10,7 @@ duration: Two months
 status: Released
 tools: []
 tags: [Programming, Game, Study]
-cover: ../../assets/projects/the-last-witch-trial/og.png
+cover: ../../assets/projects/the-last-witch-trial/cover.png
 gallery:
   - ../../assets/projects/the-last-witch-trial/wide.png
   - ../../assets/projects/the-last-witch-trial/01.png

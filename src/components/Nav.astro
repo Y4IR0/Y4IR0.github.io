@@ -1,5 +1,6 @@
 ---
 const path = Astro.url.pathname;
+const isHome = path === '/';
 
 const links = [
   { href: '/', label: 'Home' },
@@ -12,13 +13,21 @@ const links = [
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
-<header class="sticky top-0 z-50 border-b border-line/80 bg-bg/90 backdrop-blur-md">
+<header
+  id="site-header"
+  class:list={[
+    'top-0 z-50 border-b transition-colors duration-300',
+    isHome
+      ? 'fixed inset-x-0 nav-home'
+      : 'sticky inset-x-0 border-line/80 bg-bg/90 backdrop-blur-md',
+  ]}
+>
   <div class="wrap flex h-[72px] items-center justify-between gap-4">
-    <a href="/" class="font-display text-lg font-semibold tracking-tight">
+    <a href="/" class="brand-link font-display text-lg font-semibold tracking-tight transition-colors">
       Yairo Klarenbeek
     </a>
 
-    <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
+    <nav class="main-nav hidden items-center gap-1 md:flex" aria-label="Main">
       {
         links.map((link) => (
           <a
@@ -77,5 +86,13 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       const isHidden = panel.classList.toggle('hidden');
       toggle.setAttribute('aria-expanded', String(!isHidden));
     });
+  }
+
+  const header = document.getElementById('site-header');
+
+  if (header?.classList.contains('nav-home')) {
+    const syncHeader = () => header.classList.toggle('nav-scrolled', window.scrollY > 8);
+    syncHeader();
+    window.addEventListener('scroll', syncHeader, { passive: true });
   }
 </script>

@@ -108,6 +108,26 @@
   transform: translateY(0);
 }
 
+/* ---------- home nav ---------- */
+
+.nav-home {
+  background: transparent;
+  border-color: transparent;
+}
+.nav-home:not(.nav-scrolled) .brand-link,
+.nav-home:not(.nav-scrolled) .main-nav a:not([aria-current='page']) {
+  color: #1b1b1e;
+}
+.nav-home:not(.nav-scrolled) .main-nav a:not([aria-current='page']):hover {
+  color: #000;
+  background-color: rgba(255, 255, 255, 0.32);
+}
+.nav-home.nav-scrolled {
+  background: color-mix(in oklab, var(--color-bg) 94%, transparent);
+  border-color: var(--color-line);
+  backdrop-filter: blur(12px);
+}
+
 /* ---------- type ---------- */
 
 .display {
@@ -343,6 +363,18 @@
   font-weight: 400;
   line-height: 1.75;
   letter-spacing: -0.005em;
+}
+
+.home-projects {
+  background:
+    radial-gradient(90% 70% at 50% 0%, rgba(230, 179, 176, 0.06), transparent 60%),
+    #0f0f12;
+}
+.home-projects .card {
+  background: #17171b;
+}
+.home-projects .card:hover {
+  background: #1b1b1f;
 }
 
 /* ---------- prose ---------- */
@@ -659,12 +691,13 @@
 
 .tree-ground {
   position: absolute;
-  right: 0;
+  right: auto;
   bottom: 0;
-  left: 0;
-  width: 100%;
+  left: 50%;
+  width: 100vw;
   height: 260px;
   z-index: 3;
+  transform: translateX(-50%);
   pointer-events: none;
 }
 

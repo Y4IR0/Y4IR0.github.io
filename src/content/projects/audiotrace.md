@@ -9,7 +9,8 @@ duration: Ongoing
 status: In progress
 tools: [Unity, C#, ShaderLab]
 tags: [Programming, Audio, Technical]
-cover: ../../assets/projects/audiotrace/cover.svg
+cover: ../../assets/projects/audiotrace/title.png
+cardCover: ../../assets/projects/audiotrace/card.png
 links:
   - label: GitHub
     url: https://github.com/Y4IR0/AudioTrace

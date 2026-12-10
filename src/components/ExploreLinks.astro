@@ -38,24 +38,18 @@ const links = [
           </span>
 
           {link.href === '/timeline/' && (
-            <svg class="explore-art" viewBox="0 0 220 180" fill="none" aria-hidden="true">
-              <circle cx="170" cy="48" r="26" fill="#ffd36e" />
-              <path d="M0 148C40 120 88 158 132 132 166 112 196 120 220 134V180H0Z" fill="#8fbf6a" />
-              <path d="M112 150V92" stroke="#6b4b33" stroke-width="9" stroke-linecap="round" />
-              <path
-                d="M112 110C92 94 72 92 54 100M112 126C132 108 152 106 170 114"
-                stroke="#6b4b33"
-                stroke-width="6"
-                stroke-linecap="round"
-              />
+            <svg class="explore-art explore-art--timeline" viewBox="0 0 400 180" fill="none" aria-hidden="true">
+              <circle cx="330" cy="44" r="24" fill="#ffd36e" />
+              <path d="M0 150C50 128 100 160 160 140 220 120 270 150 330 136 365 128 385 132 400 140V180H0Z" fill="#8fbf6a" />
+              <path d="M0 165C60 150 120 175 190 160 260 145 330 165 400 155V180H0Z" fill="#7fae5c" />
+              <path d="M300 165V105" stroke="#6b4b33" stroke-width="8" stroke-linecap="round" />
               <g fill="#7fae5c">
-                <ellipse cx="112" cy="76" rx="46" ry="32" />
-                <ellipse cx="78" cy="94" rx="28" ry="20" />
-                <ellipse cx="146" cy="94" rx="26" ry="19" />
+                <ellipse cx="300" cy="88" rx="44" ry="30" />
+                <ellipse cx="270" cy="105" rx="24" ry="17" />
+                <ellipse cx="330" cy="105" rx="22" ry="16" />
               </g>
               <g fill="#a9cc7d">
-                <ellipse cx="98" cy="66" rx="22" ry="15" />
-                <ellipse cx="132" cy="84" rx="18" ry="12" />
+                <ellipse cx="290" cy="78" rx="20" ry="13" />
               </g>
             </svg>
           )}
@@ -168,6 +162,20 @@ const links = [
     opacity: 0.95;
     pointer-events: none;
     transition: transform 300ms ease;
+  }
+  .explore-art--timeline {
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-width: none;
+    opacity: 1;
+  }
+  .explore-tile--timeline {
+    justify-content: flex-start;
+  }
+  .explore-tile--timeline:hover .explore-art--timeline {
+    transform: none;
   }
   .explore-tile:hover .explore-art {
     transform: translateY(-4px) scale(1.02);

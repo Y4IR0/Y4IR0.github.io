@@ -94,8 +94,9 @@ Markdown body.
 ```
 
 Only the month is shown on the site, but `date` still needs a full ISO value for sorting. Set the day
-to `01`. An optional `endDate` shows a range, as used by FFT Ocean and The Last Witch Trial. Covers,
-galleries, project pages, the sitemap and the feed update automatically.
+to `01`. An optional `endDate` shows a range, as used by FFT Ocean and The Last Witch Trial. An
+optional `cardCover` can supply a different crop for the project card. Covers, galleries, project
+pages, the sitemap and the feed update automatically.
 
 ## Adding a feed entry
 
@@ -142,11 +143,11 @@ update the resume.
 All colours, fonts and radii live at the top of `src/styles/global.css` in the `@theme` block:
 
 ```css
---color-bg: #0b1114;
---color-surface: #111a1e;
---color-fg: #eef3f0;
+--color-bg: #08080a;
+--color-surface: #111113;
+--color-fg: #f3f0ec;
 --color-accent: #ff6b4a;
---color-sea: #4fd1c5;
+--color-sea: #e6b3b0;
 --color-sun: #ffc857;
 --radius-card: 12px;
 ```

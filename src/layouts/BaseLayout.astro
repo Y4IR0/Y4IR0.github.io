@@ -41,11 +41,11 @@ const person = {
     <link rel="sitemap" href="/sitemap-index.xml" />
     <link rel="alternate" type="application/rss+xml" title={`${site.name} | Feed`} href="/rss.xml" />
   </head>
-  <body class="min-h-screen bg-bg text-fg antialiased">
+  <body class="flex min-h-screen flex-col bg-bg text-fg antialiased">
     <a class="skip-link" href="#main">Skip to content</a>
     <div class="grain" aria-hidden="true"></div>
     <Nav />
-    <main id="main">
+    <main id="main" class="flex-1">
       <slot />
     </main>
     <Footer />

@@ -9,12 +9,13 @@ interface Props {
 
 const { project } = Astro.props;
 const { title, summary, tags } = project.data;
+const cover = project.data.cardCover ?? project.data.cover;
 ---
 
 <article class="card group h-full overflow-hidden">
   <a href={`/projects/${project.id}/`} class="flex h-full flex-col">
     <div class="card-cover">
-      <Image src={project.data.cover} alt={`${title} cover`} loading="eager" decoding="async" />
+      <Image src={cover} alt={`${title} cover`} loading="eager" decoding="async" />
     </div>
 
     <div class="flex flex-1 flex-col p-5 md:p-6">

@@ -30,7 +30,7 @@ Current dates on the site:
 ## Images
 
 - [ ] The Last Witch Trial has four images in its gallery.
-- [ ] AudioTrace uses a generated audio-wave cover. Replace it if the repo gets a real screenshot.
+- [ ] AudioTrace uses the node artwork for its card and a rebuilt title card on pure black. Replace the title card if you prefer a different crop.
 - [ ] Fish Trash and Star™Cooking only expose one image on itch.io, so they have no gallery.
       Get Me Out has two screenshots.
 - [ ] Replace the "Photo coming soon" block on `/about/` with a real portrait.
