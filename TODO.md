@@ -40,4 +40,3 @@ Current dates on the site:
 
 - [ ] Add a contact form (Formspree) if mailto is not enough.
 - [ ] Add analytics (GoatCounter or Plausible, both cookieless).
-- [ ] Rename the default branch `master` to `main` (then update the workflow trigger).

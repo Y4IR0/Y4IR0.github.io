@@ -154,7 +154,11 @@ All colours, fonts and radii live at the top of `src/styles/global.css` in the `
 
 ## Deploy
 
-Pushing to `master` triggers `.github/workflows/deploy.yml` (Astro build → GitHub Pages).
+This project is configured to deploy as a GitHub **user site**, so the repository must be named
+`Y4IR0.github.io` to serve the portfolio at the root of `yairo.dev`. A repository with another name
+is served under `/<repository>/` instead.
+
+Pushing to `main` triggers `.github/workflows/deploy.yml` (Astro build → GitHub Pages).
 
 One-time repository setup:
 
