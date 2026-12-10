@@ -1,6 +1,6 @@
 ---
 title: Fish Trash
-summary: A company-pitch project where our team built an interactive shop and encyclopedia around a very questionable fishing business.
+summary: A fun fishing game with upgrades, a encyclopedia and a turn based combat system.
 date: 2025-11-01
 featured: true
 role: Gameplay programmer
@@ -26,7 +26,7 @@ plan and produce the project.
 I worked on many smaller parts of the project, but the two pieces I'm most proud of are:
 
 - **The encyclopedia**: built on scriptable objects, with a lot of attention to polish.
-- **The entire shop**: also data-driven with scriptable objects, with categories, different
+- **The shop**: also data-driven with scriptable objects, with categories, different
   wireframe layouts and a finished feel.
 
 ## What I learned

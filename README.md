@@ -42,7 +42,7 @@ src/
 │  └─ timeline.ts        timeline milestones (typed array)
 ├─ assets/projects/      project covers and gallery images
 ├─ components/           Nav, Footer, OceanHero, ProjectGrid, ProjectCard,
-│                        FeedRow, TimelineTree, TimelineCompact, Gallery, Seo, Tag
+│                        FeedRow, TimelineTree, ExploreLinks, Gallery, Seo, Tag
 ├─ layouts/BaseLayout.astro
 ├─ pages/                routes, including /resume/
 └─ styles/global.css     design tokens + component styles
@@ -52,6 +52,11 @@ public/
 ├─ CNAME                 yairo.dev
 └─ og.png, favicon.svg, robots.txt
 ```
+
+## Home page
+
+The home page contains the ocean hero, the project grid, and three large link tiles to Timeline,
+Contact and Resume. The feed and About pages still exist at `/feed/` and `/about/`.
 
 ## Projects
 
@@ -123,7 +128,7 @@ Edit `src/data/timeline.ts`:
 ```
 
 The timeline page is an illustrated SVG tree on a light sky background. Newest entries are at the
-canopy and the oldest are at the roots. The home page uses a compact neutral version.
+canopy and the oldest are at the roots. The home page links to it from the timeline tile.
 
 ## Resume
 

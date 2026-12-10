@@ -1,6 +1,6 @@
 ---
 title: Get Me Out
-summary: A mobile puzzle game built by six students, with multiplayer added because it seemed fun.
+summary: A multiplayer mobile puzzle game built by six students.
 date: 2025-05-01
 featured: false
 role: Gameplay programmer
@@ -20,8 +20,7 @@ links:
 
 ## Overview
 
-A mobile puzzle game made with a team of six. We decided to make it multiplayer as well, mostly
-because it sounded like a good challenge. We used Unity 6, Trello and Google Docs.
+A multiplayer mobile puzzle game made with a team of six. We used Unity 6, Trello, Whimsical and Google Docs.
 
 ## My role
 

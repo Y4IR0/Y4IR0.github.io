@@ -1,0 +1,198 @@
+---
+const links = [
+  {
+    href: '/timeline/',
+    kicker: 'Timeline',
+    title: 'How I got here',
+    description: 'The path from first experiments to now.',
+    className: 'explore-tile--timeline',
+  },
+  {
+    href: '/contact/',
+    kicker: 'Contact',
+    title: 'Say hello',
+    description: 'Send me a message.',
+    className: 'explore-tile--contact',
+  },
+  {
+    href: '/resume/',
+    kicker: 'Resume',
+    title: 'My CV',
+    description: 'View or download the PDF.',
+    className: 'explore-tile--resume',
+  },
+];
+---
+
+<section class="wrap py-14 md:py-20">
+  <h2 class="sr-only">Explore more</h2>
+  <nav class="grid gap-5 md:grid-cols-3" aria-label="Explore">
+    {
+      links.map((link) => (
+        <a href={link.href} class:list={['explore-tile', link.className]}>
+          <span class="explore-kicker">{link.kicker}</span>
+          <span class="explore-title">{link.title}</span>
+          <span class="explore-desc">{link.description}</span>
+          <span class="explore-arrow" aria-hidden="true">
+            ↗
+          </span>
+
+          {link.href === '/timeline/' && (
+            <svg class="explore-art" viewBox="0 0 220 180" fill="none" aria-hidden="true">
+              <circle cx="170" cy="48" r="26" fill="#ffd36e" />
+              <path d="M0 148C40 120 88 158 132 132 166 112 196 120 220 134V180H0Z" fill="#8fbf6a" />
+              <path d="M112 150V92" stroke="#6b4b33" stroke-width="9" stroke-linecap="round" />
+              <path
+                d="M112 110C92 94 72 92 54 100M112 126C132 108 152 106 170 114"
+                stroke="#6b4b33"
+                stroke-width="6"
+                stroke-linecap="round"
+              />
+              <g fill="#7fae5c">
+                <ellipse cx="112" cy="76" rx="46" ry="32" />
+                <ellipse cx="78" cy="94" rx="28" ry="20" />
+                <ellipse cx="146" cy="94" rx="26" ry="19" />
+              </g>
+              <g fill="#a9cc7d">
+                <ellipse cx="98" cy="66" rx="22" ry="15" />
+                <ellipse cx="132" cy="84" rx="18" ry="12" />
+              </g>
+            </svg>
+          )}
+
+          {link.href === '/contact/' && (
+            <svg class="explore-art" viewBox="0 0 220 170" fill="none" aria-hidden="true">
+              <rect x="25" y="35" width="150" height="96" rx="8" fill="#f7f1e6" stroke="#2f464d" stroke-width="3" />
+              <path d="M28 40l72 54 72-54" stroke="#2f464d" stroke-width="3" stroke-linejoin="round" />
+              <circle cx="166" cy="126" r="20" fill="#ff6b4a" />
+              <path
+                d="M158 126h16m-6-6 6 6-6 6"
+                stroke="#0b1114"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          )}
+
+          {link.href === '/resume/' && (
+            <svg class="explore-art" viewBox="0 0 200 180" fill="none" aria-hidden="true">
+              <rect x="42" y="20" width="120" height="148" rx="7" fill="#fffdf7" stroke="#c9b99c" stroke-width="2" />
+              <path
+                d="M62 48h78M62 66h78M62 84h52M62 102h62"
+                stroke="#c9b99c"
+                stroke-width="4"
+                stroke-linecap="round"
+              />
+              <circle cx="154" cy="140" r="22" fill="#ff6b4a" />
+              <path
+                d="M154 130v20m-8-8 8 8 8-8"
+                stroke="#fff7e6"
+                stroke-width="2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          )}
+        </a>
+      ))
+    }
+  </nav>
+</section>
+
+<style>
+  .explore-tile {
+    position: relative;
+    display: flex;
+    min-height: 300px;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.45rem;
+    overflow: hidden;
+    border: 1px solid;
+    border-radius: 14px;
+    padding: 1.6rem;
+    transition:
+      transform 200ms ease,
+      box-shadow 200ms ease;
+  }
+  .explore-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 45px -30px rgba(0, 0, 0, 0.7);
+  }
+  .explore-tile:focus-visible {
+    outline: 2.5px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+  .explore-kicker {
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .explore-title {
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 2.6vw, 2.2rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .explore-desc {
+    position: relative;
+    z-index: 2;
+    max-width: 68%;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    opacity: 0.72;
+  }
+  .explore-arrow {
+    position: absolute;
+    top: 1.2rem;
+    right: 1.25rem;
+    z-index: 3;
+    font-size: 1.15rem;
+    transition: transform 200ms ease;
+  }
+  .explore-tile:hover .explore-arrow {
+    transform: translate(3px, -3px);
+  }
+  .explore-art {
+    position: absolute;
+    right: -6px;
+    bottom: -6px;
+    width: 52%;
+    max-width: 220px;
+    opacity: 0.95;
+    pointer-events: none;
+    transition: transform 300ms ease;
+  }
+  .explore-tile:hover .explore-art {
+    transform: translateY(-4px) scale(1.02);
+  }
+  .explore-tile--timeline {
+    background: linear-gradient(165deg, #bfe7f7 0%, #e8f4e0 100%);
+    border-color: #b7d8d0;
+    color: #123038;
+  }
+  .explore-tile--contact {
+    background: #152329;
+    border-color: #2f464d;
+    color: #eef3f0;
+  }
+  .explore-tile--resume {
+    background: #f4ecd9;
+    border-color: #d9cbaa;
+    color: #24322f;
+  }
+  @media (max-width: 767px) {
+    .explore-tile {
+      min-height: 240px;
+    }
+    .explore-art {
+      width: 46%;
+    }
+  }
+</style>

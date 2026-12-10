@@ -1,6 +1,6 @@
 ---
 title: FFT Ocean
-summary: A real-time ocean surface driven by a Fast Fourier Transform wave spectrum. My current technical showcase, still in progress.
+summary: A real-time ocean shader with realistic and performant wave simulations.
 date: 2026-02-01
 featured: true
 role: Solo developer

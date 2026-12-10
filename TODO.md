@@ -27,7 +27,7 @@ Only the month is shown on the site. These are estimates and should be corrected
 
 - [ ] Fish Trash and Star™Cooking only expose one image on itch.io, so they have no gallery. Get Me
       Out has two screenshots in its gallery.
-- [ ] Replace the "Photo coming soon" block on `/about/` and the home page with a real portrait.
+- [ ] Replace the "Photo coming soon" block on `/about/` with a real portrait.
 - [ ] Regenerate `public/og.png` if the name or role changes.
 
 ## Optional next steps
