@@ -2,27 +2,20 @@
 const path = Astro.url.pathname;
 
 const links = [
+  { href: '/', label: 'Home' },
   { href: '/projects/', label: 'Projects' },
-  { href: '/feed/', label: 'Feed' },
   { href: '/timeline/', label: 'Timeline' },
-  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
+  { href: '/resume/', label: 'Resume' },
 ];
 
-const isActive = (href: string) => path.startsWith(href);
+const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
 <header class="sticky top-0 z-50 border-b border-line/80 bg-bg/90 backdrop-blur-md">
-  <div class="wrap flex h-[72px] items-center justify-between gap-3">
-    <a href="/" class="group flex items-center gap-2.5" aria-label="Yairo Klarenbeek — home">
-      <span
-        class="grid h-9 w-9 place-items-center rounded-lg bg-surface-2 text-accent transition-transform group-hover:-rotate-6"
-      >
-        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-          <path d="M2.5 12.5c2.2 0 2.2-2.6 4.4-2.6s2.2 2.6 4.4 2.6 2.2-2.6 4.4-2.6 2.2 2.6 4.4 2.6" />
-          <path d="M2.5 17c2.2 0 2.2-2.6 4.4-2.6s2.2 2.6 4.4 2.6 2.2-2.6 4.4-2.6 2.2 2.6 4.4 2.6" />
-        </svg>
-      </span>
-      <span class="font-display text-lg font-semibold tracking-tight">Yairo</span>
+  <div class="wrap flex h-[72px] items-center justify-between gap-4">
+    <a href="/" class="font-display text-lg font-semibold tracking-tight">
+      Yairo Klarenbeek
     </a>
 
     <nav class="hidden items-center gap-1 md:flex" aria-label="Main">
@@ -44,18 +37,15 @@ const isActive = (href: string) => path.startsWith(href);
       }
     </nav>
 
-    <div class="flex items-center gap-2">
-      <a href="/contact/" class="btn btn--accent hidden sm:inline-flex">Say hi</a>
-      <button
-        id="nav-toggle"
-        type="button"
-        class="btn md:hidden"
-        aria-expanded="false"
-        aria-controls="mobile-nav"
-      >
-        Menu
-      </button>
-    </div>
+    <button
+      id="nav-toggle"
+      type="button"
+      class="btn md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+    >
+      Menu
+    </button>
   </div>
 
   <div id="mobile-nav" class="hidden border-t border-line bg-bg md:hidden">
@@ -66,15 +56,14 @@ const isActive = (href: string) => path.startsWith(href);
             href={link.href}
             aria-current={isActive(link.href) ? 'page' : undefined}
             class:list={[
-              'rounded-2xl px-4 py-3 text-base font-bold',
-              isActive(link.href) ? 'bg-fg text-bg' : 'text-muted hover:bg-surface',
+              'rounded-lg px-4 py-3 text-base font-bold',
+              isActive(link.href) ? 'bg-surface-2 text-fg' : 'text-muted hover:bg-surface',
             ]}
           >
             {link.label}
           </a>
         ))
       }
-      <a href="/contact/" class="btn btn--accent mt-2">Say hi</a>
     </nav>
   </div>
 </header>

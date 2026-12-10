@@ -43,7 +43,7 @@ Add galleries by putting images in `src/assets/projects/<project>/` and listing 
 
 ## Optional next steps
 
-- [ ] Add a CV PDF in `public/` and a download button on `/about/`.
+- [ ] `/resume/` is print-ready (Print → Save as PDF). Add a real PDF in `public/` if you prefer a direct download.
 - [ ] Add a contact form (Formspree) if mailto is not enough.
 - [ ] Add analytics (GoatCounter or Plausible, both cookieless).
 - [ ] Rename the default branch `master` → `main` (then update the workflow trigger).

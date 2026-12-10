@@ -1,6 +1,6 @@
 # yairo.dev
 
-Portfolio of Yairo Klarenbeek — gameplay programmer. Built with Astro, deployed to GitHub Pages,
+Portfolio of Yairo Klarenbeek — game programmer and designer. Built with Astro, deployed to GitHub Pages,
 served at `https://yairo.dev`.
 
 ## Commands
@@ -43,7 +43,7 @@ src/
 ├─ components/           Nav, Footer, OceanHero, ProjectExplorer, ProjectCard,
 │                        FeedRow, Timeline, Gallery, Seo
 ├─ layouts/BaseLayout.astro
-├─ pages/                routes
+├─ pages/                routes (including /resume/ with print-to-PDF layout)
 └─ styles/global.css     design tokens + component styles
 public/
 ├─ media/                hero video + poster

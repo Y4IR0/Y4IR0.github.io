@@ -282,28 +282,8 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(4, 9, 11, 0.82), rgba(4, 9, 11, 0) 58%);
+  background: linear-gradient(to top, rgba(4, 9, 11, 0.55), rgba(4, 9, 11, 0) 45%);
   pointer-events: none;
-}
-.hero-badges {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 2;
-}
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border: 1px solid color-mix(in oklab, var(--color-line) 80%, transparent);
-  border-radius: 8px;
-  background: color-mix(in oklab, var(--color-surface) 84%, transparent);
-  padding: 0.5rem 0.9rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--color-fg);
-  backdrop-filter: blur(6px);
 }
 
 /* ---------- prose ---------- */

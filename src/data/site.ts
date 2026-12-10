@@ -1,12 +1,12 @@
 export const site = {
   name: 'Yairo Klarenbeek',
-  role: 'Gameplay Programmer',
-  shortRole: 'Gameplay programmer',
+  role: 'Game Programmer & Designer',
+  shortRole: 'Game programmer and designer',
   description:
-    'Portfolio of Yairo Klarenbeek, a gameplay programmer studying Creative Media & Game Technologies at Saxion in Enschede. Gameplay systems, shaders and technical experiments.',
+    'Portfolio of Yairo Klarenbeek, a game programmer and designer studying Creative Media and Game Technologies at Saxion in Enschede. Gameplay systems, shaders and design.',
   email: 'contact@yairo.dev',
   location: 'Enschede, Netherlands',
-  study: 'Creative Media & Game Technologies',
+  study: 'Creative Media and Game Technologies',
   school: 'Saxion University of Applied Sciences',
   availability: 'Open to internships and freelance work',
   domain: 'yairo.dev',

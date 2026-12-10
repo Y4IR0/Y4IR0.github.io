@@ -1,6 +1,5 @@
 ---
 import { existsSync } from 'node:fs';
-import { site } from '../data/site';
 
 interface Props {
   videoSrc?: string;
@@ -38,36 +37,25 @@ const imageSrc = mediaType === 'image' ? videoSrc : poster;
         <img src={imageSrc} alt="" aria-hidden="true" loading="eager" fetchpriority="high" />
       )
     }
-
-    <div class="hero-badges">
-      <div class="wrap flex flex-wrap items-center gap-2 pb-5">
-        <span class="hero-badge">
-          <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
-          {site.name}
-        </span>
-        <span class="hero-badge">{site.role}</span>
-      </div>
-    </div>
   </div>
 
   <div class="wrap py-12 md:py-16">
-    <div class="max-w-3xl">
-      <p class="eyebrow reveal">Hi, nice to meet you</p>
-      <h1 class="display reveal reveal-1 mt-3 text-[clamp(2.25rem,5vw,4rem)]">
+    <div class="max-w-4xl">
+      <h1 class="display reveal text-[clamp(2.25rem,5vw,4rem)]">
         I build gameplay systems that feel good.
       </h1>
-      <p class="reveal reveal-2 mt-5 text-lg leading-relaxed text-muted md:text-xl">
-        I'm Yairo, a gameplay programmer from the Netherlands. I've been making games since I was
-        around 10, and I'm currently studying Creative Media &amp; Game Technologies at Saxion in
-        Enschede. I like the technical side: gameplay systems, shaders and the tools around them.
+      <p class="reveal reveal-1 mt-6 text-lg leading-relaxed text-muted md:text-xl">
+        Hi! I'm Yairo, a game programmer and designer with a passion for making games that started
+        when I was 10. I'm currently studying Creative Media and Game Technologies at Saxion
+        University of Applied Sciences, where I combine my interests in both engineering and design.
       </p>
-      <div class="reveal reveal-3 mt-7 flex flex-wrap gap-3">
-        <a class="btn btn--accent" href="#projects">
-          See my work
-          <span aria-hidden="true">↓</span>
-        </a>
-        <a class="btn" href="/feed/">Read the feed</a>
-      </div>
+      <p class="reveal reveal-2 mt-4 text-base leading-relaxed text-muted md:text-lg">
+        On this website, you'll find a selection of projects I've either developed independently or
+        contributed to as part of a team. I've got a habit of taking on challenges that turn out to be
+        quite complex and difficult, but that's part of the fun! I believe in the importance of good
+        design and polish, and I always enjoy putting in extra time to polish my projects until they
+        feel great to use.
+      </p>
     </div>
   </div>
 </section>
