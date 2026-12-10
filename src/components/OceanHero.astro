@@ -1,0 +1,82 @@
+---
+import { existsSync } from 'node:fs';
+import { site } from '../data/site';
+
+interface Props {
+  videoSrc?: string;
+  poster?: string;
+  mediaType?: 'video' | 'image';
+}
+
+const { videoSrc = '/media/ocean.mp4', poster = '/media/ocean-poster.svg', mediaType = 'video' } =
+  Astro.props;
+
+const hasVideo =
+  mediaType === 'video' &&
+  (!videoSrc.startsWith('/') || existsSync(`public${videoSrc}`));
+
+const imageSrc = mediaType === 'image' ? videoSrc : poster;
+---
+
+<section>
+  <div class="hero-media">
+    {
+      hasVideo ? (
+        <video
+          id="ocean-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster={poster}
+          aria-hidden="true"
+        >
+          <source src={videoSrc} type="video/mp4" />
+        </video>
+      ) : (
+        <img src={imageSrc} alt="" aria-hidden="true" loading="eager" fetchpriority="high" />
+      )
+    }
+
+    <div class="hero-badges">
+      <div class="wrap flex flex-wrap items-center gap-2 pb-5">
+        <span class="hero-badge">
+          <span class="h-2 w-2 rounded-full bg-accent" aria-hidden="true"></span>
+          {site.name}
+        </span>
+        <span class="hero-badge">Game engineer &amp; designer</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap py-12 md:py-16">
+    <div class="max-w-3xl">
+      <p class="eyebrow reveal">Hi, nice to meet you</p>
+      <h1 class="display reveal reveal-1 mt-3 text-[clamp(2.25rem,5vw,4rem)]">
+        I make games feel good to play.
+      </h1>
+      <p class="reveal reveal-2 mt-5 text-lg leading-relaxed text-muted md:text-xl">
+        I'm Yairo, a game engineer and designer from the Netherlands. I study Creative Media &amp; Game
+        Technologies at Saxion, and I spend most of my time on gameplay systems, tools and the
+        interfaces around them.
+      </p>
+      <div class="reveal reveal-3 mt-7 flex flex-wrap gap-3">
+        <a class="btn btn--accent" href="#projects">
+          See my work
+          <span aria-hidden="true">↓</span>
+        </a>
+        <a class="btn" href="/feed/">Read the feed</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const video = document.getElementById('ocean-video') as HTMLVideoElement | null;
+
+  if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.pause();
+    video.removeAttribute('autoplay');
+  }
+</script>

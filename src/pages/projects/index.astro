@@ -1,111 +1,29 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import ProjectExplorer from '../../components/ProjectExplorer.astro';
 
-const projects = (await getCollection('projects')).sort((a, b) => {
-  if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
-  return b.data.date.getTime() - a.data.date.getTime();
-});
-
-const tags = [...new Set(projects.flatMap((project) => project.data.tags))].sort();
+const projects = (await getCollection('projects')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime(),
+);
 ---
 
 <BaseLayout
   title="Projects"
   description="Game projects, tools and experiments by Yairo Klarenbeek — engineering-led, design-aware."
 >
-  <section class="border-b border-line">
-    <div class="wrap py-14 md:py-20">
-      <p class="eyebrow">Work / {String(projects.length).padStart(2, '0')} entries</p>
-      <div class="mt-5 grid gap-8 lg:grid-cols-12 lg:items-end">
-        <div class="lg:col-span-8">
-          <h1 class="display text-[clamp(2.75rem,7vw,5.75rem)]">Projects</h1>
-        </div>
-        <p class="max-w-md text-sm leading-relaxed text-muted lg:col-span-4 lg:pb-3">
-          A mix of shipped games, prototypes, studies and tools. Every entry covers the problem, my
-          role, and what I would do differently next time.
-        </p>
-      </div>
+  <section class="wrap py-14 md:py-20">
+    <p class="eyebrow">Projects</p>
+    <div class="mt-4 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+      <h1 class="display text-[clamp(2.75rem,7vw,5rem)]">Things I've made</h1>
+      <p class="text-base leading-relaxed text-muted lg:pb-2">
+        A mix of shipped games, prototypes, studies and tools. Every entry covers the problem, my
+        role, and what I would do differently next time.
+      </p>
     </div>
   </section>
 
-  <section class="wrap py-10 md:py-14">
-    <div class="mb-8 flex flex-wrap items-center gap-2" data-filters>
-      <button type="button" class="chip chip--filter is-active" data-filter="all">All</button>
-      {
-        tags.map((tag) => (
-          <button type="button" class="chip chip--filter" data-filter={tag}>
-            {tag}
-          </button>
-        ))
-      }
-    </div>
-
-    <div class="grid gap-5 md:grid-cols-2 md:gap-6" data-project-grid>
-      {
-        projects.map((project, i) => (
-          <div data-tags={project.data.tags.join('|')}>
-            <ProjectCard project={project} index={i} />
-          </div>
-        ))
-      }
-    </div>
-
-    <p
-      class="mt-8 hidden border border-line bg-surface p-6 font-mono text-[11px] uppercase tracking-[0.12em] text-muted"
-      data-empty
-    >
-      No projects match that filter.
-    </p>
+  <section class="wrap pb-16 md:pb-24">
+    <ProjectExplorer projects={projects} />
   </section>
 </BaseLayout>
-
-<style>
-  .chip--filter {
-    background: transparent;
-    cursor: pointer;
-    transition:
-      color 160ms ease,
-      border-color 160ms ease,
-      background-color 160ms ease;
-  }
-  .chip--filter:hover {
-    color: var(--color-paper);
-    border-color: var(--color-line-strong);
-  }
-  .chip--filter.is-active {
-    background: var(--color-paper);
-    border-color: var(--color-paper);
-    color: var(--color-ink);
-  }
-</style>
-
-<script>
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const grid = document.querySelector<HTMLElement>('[data-project-grid]');
-  const empty = document.querySelector<HTMLElement>('[data-empty]');
-
-  if (grid && buttons.length > 0) {
-    const cards = Array.from(grid.children) as HTMLElement[];
-
-    const apply = (filter: string) => {
-      let visible = 0;
-      cards.forEach((card) => {
-        const tags = (card.dataset.tags ?? '').split('|');
-        const show = filter === 'all' || tags.includes(filter);
-        card.hidden = !show;
-        if (show) visible += 1;
-      });
-      if (empty) empty.hidden = visible > 0;
-
-      buttons.forEach((button) => {
-        button.classList.toggle('is-active', button.dataset.filter === filter);
-      });
-    };
-
-    buttons.forEach((button) => {
-      button.addEventListener('click', () => apply(button.dataset.filter ?? 'all'));
-    });
-  }
-</script>

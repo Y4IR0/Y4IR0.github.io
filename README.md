@@ -13,8 +13,21 @@ npm run preview    # preview the production build
 npm run check      # Astro + TypeScript checks
 ```
 
-> On Windows PowerShell, `npm` scripts may be blocked. Either run `npm.cmd ...` or once:
+> On Windows PowerShell, `npm` scripts may be blocked. Run `npm.cmd ...` or once:
 > `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
+
+## The ocean hero
+
+The top of the home page is a full-width video slot with a generated poster fallback.
+
+- **Video:** drop a muted, looping clip at `public/media/ocean.mp4` (H.264 MP4, 8–15 seconds,
+  ideally under ~15 MB). It activates automatically on the next build — no code change.
+- **GIF:** put the file in `public/media/` and change the hero in `src/pages/index.astro` to:
+  `<OceanHero videoSrc="/media/ocean.gif" mediaType="image" />`
+- **Fallback:** `public/media/ocean-poster.svg` is shown whenever no video exists. Replace it with a
+  still frame if you want a specific first image.
+- `prefers-reduced-motion` pauses the video automatically.
+- Component: `src/components/OceanHero.astro`.
 
 ## Structure
 
@@ -27,12 +40,27 @@ src/
 │  ├─ site.ts            name, email, socials, location
 │  └─ timeline.ts        timeline milestones (typed array)
 ├─ assets/projects/      project cover/gallery images
-├─ components/           Nav, Footer, ProjectCard, FeedRow, Timeline, Gallery, Seo
+├─ components/           Nav, Footer, OceanHero, ProjectExplorer, ProjectCard,
+│                        FeedRow, Timeline, Gallery, Seo
 ├─ layouts/BaseLayout.astro
 ├─ pages/                routes
-└─ styles/global.css     design tokens + base styles
-public/                  CNAME, favicon, og.png, robots.txt
+└─ styles/global.css     design tokens + component styles
+public/
+├─ media/                hero video + poster
+├─ CNAME                 yairo.dev
+└─ og.png, favicon.svg, robots.txt
 ```
+
+## Projects and filtering
+
+The projects section on the home page and `/projects/` share `ProjectExplorer.astro`:
+
+- tag chips narrow the list (multiple tags = must match all selected tags)
+- **Newest / Oldest** reorders the cards
+- the result count and empty state update live
+- everything is client-side, so the page stays static
+
+Cards are generated from Markdown — picture, title, description, tags. No manual card list.
 
 ## Adding a project
 
@@ -60,9 +88,8 @@ links:
 Markdown body.
 ```
 
-Cards, project pages, the sitemap and the RSS feed update automatically. `featured: true` puts a
-project first on the home page and the projects index. Unknown fields fail the build, so typos are
-caught early.
+Cards, project pages, the sitemap and the feed update automatically. Unknown fields fail the build,
+so typos are caught early. `featured` is still supported in content, but the explorer sorts by date.
 
 ## Adding a feed entry
 
@@ -82,7 +109,7 @@ Body.
 
 ## Editing the timeline
 
-Edit `src/data/timeline.ts`. Each item:
+Edit `src/data/timeline.ts`:
 
 ```ts
 {
@@ -90,15 +117,25 @@ Edit `src/data/timeline.ts`. Each item:
   title: 'Something happened',
   type: 'education' | 'project' | 'career' | 'milestone',
   body: 'One or two sentences.',
-  meta: 'Optional mono label',
+  meta: 'Optional label',
 }
 ```
 
 ## Design tokens
 
-All colors and fonts live at the top of `src/styles/global.css` in the `@theme` block. Changing the
-accent is a one-line edit (`--color-signal`). Components use those tokens plus utility classes, so a
-redesign does not require touching content or routes.
+All colors, fonts and radii live at the top of `src/styles/global.css` in the `@theme` block:
+
+```css
+--color-bg: #f7f1e6;      /* sand */
+--color-surface: #fffcf5;
+--color-fg: #103038;      /* deep ocean */
+--color-accent: #ff6b4a;  /* coral */
+--color-sea: #1c736f;
+--color-sun: #ffc857;
+```
+
+Changing the accent or swapping the display font is a small edit — components use the tokens, not
+hard-coded colors.
 
 ## Deploy
 
@@ -111,8 +148,7 @@ One-time repository setup:
 3. **Custom domain: `yairo.dev`** → Save.
 4. Wait for the DNS check, then enable **Enforce HTTPS**.
 
-`public/CNAME` already contains `yairo.dev`, and `astro.config.mjs` sets `site` to
-`https://yairo.dev`.
+`public/CNAME` contains `yairo.dev`, and `astro.config.mjs` sets `site` to `https://yairo.dev`.
 
 ## DNS (Namecheap)
 

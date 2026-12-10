@@ -1,64 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Concentric radar arcs and crosshair">
-  <defs>
-    <pattern id="g1" width="80" height="80" patternUnits="userSpaceOnUse">
-      <path d="M80 0H0V80" fill="none" stroke="#191d20" stroke-width="1"/>
-    </pattern>
-    <pattern id="g2" width="400" height="400" patternUnits="userSpaceOnUse">
-      <path d="M400 0H0V400" fill="none" stroke="#262b2f" stroke-width="1"/>
-    </pattern>
-    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#ff5f2e" stop-opacity=".12"/>
-      <stop offset="1" stop-color="#0a0b0c" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Two islands connected by a dotted path across the sea">
+  <rect width="1600" height="1000" fill="#f7f1e6"/>
+  <circle cx="800" cy="500" r="330" fill="none" stroke="#2f8f8a" stroke-opacity="0.18" stroke-width="3"/>
+  <circle cx="800" cy="500" r="430" fill="none" stroke="#2f8f8a" stroke-opacity="0.12" stroke-width="3"/>
+  <circle cx="1320" cy="190" r="95" fill="#ffc857"/>
 
-  <rect width="1600" height="1000" fill="#0a0b0c"/>
-  <rect width="1600" height="1000" fill="url(#g1)"/>
-  <rect width="1600" height="1000" fill="url(#g2)"/>
-  <rect width="1600" height="1000" fill="url(#glow)"/>
+  <rect y="700" width="1600" height="300" fill="#2f8f8a"/>
+  <path d="M0 720c170-32 340-32 510 0s340 32 510 0 340-32 510 0 70 10 70 10v270H0Z" fill="#3aa29a"/>
 
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#6f767d" letter-spacing="5">
-    <text x="64" y="86">P.02 / COOP.LOOP</text>
-    <text x="64" y="118" fill="#3b4247">TEAM PRODUCTION — 8 WEEKS</text>
+  <g stroke="#f7f1e6" stroke-linecap="round" fill="none" stroke-opacity="0.45" stroke-width="6">
+    <path d="M160 810c60-12 120-12 180 0"/>
+    <path d="M1180 850c60-12 120-12 180 0"/>
+    <path d="M640 900c70-14 140-14 210 0"/>
   </g>
 
-  <g transform="translate(800 520)" fill="none">
-    <circle r="420" stroke="#23272a"/>
-    <circle r="340" stroke="#23272a"/>
-    <circle r="260" stroke="#23272a"/>
-    <circle r="180" stroke="#2e3438"/>
-    <circle r="100" stroke="#2e3438"/>
-
-    <path d="M0 -420A420 420 0 0 1 363 -210" stroke="#ff5f2e" stroke-width="3"/>
-    <path d="M0 -260A260 260 0 0 1 225 -130" stroke="#e9e6de" stroke-width="2"/>
-
-    <path d="M-460 0H460M0 -460V460" stroke="#23272a"/>
-    <path d="M-460 0h24M436 0h24M0 -460v24M0 436v24" stroke="#3b4247"/>
-
-    <g stroke="#3b4247">
-      <path d="M-120 -120L-56 -56M120 -120L56 -56M-120 120L-56 56M120 120L56 56"/>
-    </g>
-
-    <circle r="7" fill="#ff5f2e" stroke="none"/>
-    <circle cx="225" cy="-130" r="4" fill="#e9e6de" stroke="none"/>
-    <circle cx="-140" cy="180" r="4" fill="#6f767d" stroke="none"/>
+  <g>
+    <path d="M250 640c0-90 80-160 190-160s190 70 190 160Z" fill="#9adbd1" stroke="#103038" stroke-width="9" stroke-linejoin="round"/>
+    <path d="M970 640c0-90 80-160 190-160s190 70 190 160Z" fill="#ffb59f" stroke="#103038" stroke-width="9" stroke-linejoin="round"/>
+    <circle cx="440" cy="430" r="26" fill="#103038"/>
+    <circle cx="1160" cy="430" r="26" fill="#103038"/>
   </g>
 
-  <!-- readouts -->
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#6f767d" letter-spacing="3">
-    <text x="64" y="300">SCOPE</text>
-    <text x="64" y="330" fill="#e9e6de">CO-OP PUZZLE</text>
-    <text x="64" y="392">PLAYERS</text>
-    <text x="64" y="422" fill="#e9e6de">2 — 4</text>
-    <text x="64" y="484">PLATFORM</text>
-    <text x="64" y="514" fill="#e9e6de">UNITY / PC</text>
+  <path d="M520 570c100-80 200-80 300 0s200 80 300 0" fill="none" stroke="#103038" stroke-width="7" stroke-linecap="round" stroke-dasharray="2 22"/>
 
-    <text x="1310" y="300">PHASE</text>
-    <text x="1310" y="330" fill="#ff5f2e">03 / 04</text>
-    <text x="1310" y="392">BUILD</text>
-    <text x="1310" y="422" fill="#e9e6de">0.8.2</text>
+  <g transform="translate(800 540) rotate(-8)">
+    <rect x="-62" y="-52" width="124" height="104" rx="26" fill="#fffcf5" stroke="#103038" stroke-width="8"/>
+    <path d="M-16-12v24a8 8 0 0 0 8 8h24M16 12V-12a8 8 0 0 0-8-8H-16" fill="none" stroke="#ff6b4a" stroke-width="8" stroke-linecap="round"/>
+  </g>
 
-    <text x="64" y="948" fill="#3b4247">YAIRO / 2026</text>
-    <text x="1400" y="948" fill="#3b4247">FIG. 02</text>
+  <g fill="#103038" opacity="0.5">
+    <circle cx="250" cy="330" r="6"/>
+    <circle cx="1300" cy="470" r="5"/>
+    <circle cx="990" cy="260" r="7"/>
   </g>
 </svg>

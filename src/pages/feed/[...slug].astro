@@ -50,75 +50,68 @@ const dateLabel = date.toLocaleDateString('en-GB', {
   }}
 >
   <article>
-    <header class="border-b border-line">
-      <div class="wrap py-12 md:py-16">
-        <nav class="mono-label flex flex-wrap items-center gap-2" aria-label="Breadcrumb">
-          <a href="/feed/" class="transition-colors hover:text-paper">Feed</a>
-          <span class="text-line-strong" aria-hidden="true">/</span>
-          <span class="text-paper">{date.getFullYear()}</span>
-        </nav>
+    <header class="wrap py-12 md:py-16">
+      <nav class="text-sm font-bold text-muted" aria-label="Breadcrumb">
+        <a href="/feed/" class="transition-colors hover:text-fg">Feed</a>
+        <span class="mx-2 text-line-strong" aria-hidden="true">/</span>
+        <span class="text-fg">{date.getFullYear()}</span>
+      </nav>
 
-        <div class="mt-8 max-w-3xl">
-          <div class="flex flex-wrap items-center gap-3">
-            <time datetime={date.toISOString()} class="eyebrow text-signal">{dateLabel}</time>
-            <span class="h-px w-8 bg-line-strong" aria-hidden="true"></span>
-            <span class="mono-label">{readingTime} min read</span>
-          </div>
+      <div class="mt-7 max-w-3xl">
+        <div class="flex flex-wrap items-center gap-2">
+          <time datetime={date.toISOString()} class="rounded-full bg-accent-soft px-3 py-1 text-xs font-extrabold text-fg">
+            {dateLabel}
+          </time>
+          <span class="chip">{readingTime} min read</span>
+        </div>
 
-          <h1 class="display mt-5 text-[clamp(2.25rem,5.5vw,4.5rem)]">{title}</h1>
-          <p class="mt-5 text-lg leading-relaxed text-muted">{summary}</p>
+        <h1 class="display mt-5 text-[clamp(2.25rem,5.5vw,4.25rem)]">{title}</h1>
+        <p class="mt-4 text-lg leading-relaxed text-muted">{summary}</p>
 
-          <div class="mt-6 flex flex-wrap items-center gap-2">
-            {tags.map((tag) => <span class="chip">{tag}</span>)}
-          </div>
+        <div class="tag-row mt-5">
+          {tags.map((tag) => <span class="chip">{tag}</span>)}
         </div>
       </div>
     </header>
 
-    <div class="wrap grid gap-12 py-12 md:grid-cols-12 md:py-16">
-      <aside class="md:col-span-3">
-        <div class="sticky top-24 space-y-6">
+    <div class="wrap grid gap-10 pb-16 md:grid-cols-[0.55fr_1.45fr] md:gap-14 md:pb-24">
+      <aside>
+        <div class="sticky top-24 space-y-5">
           {
             linkedProject && (
-              <div class="border border-line bg-surface">
-                <div class="card-bar">
-                  <span>Linked project</span>
-                  <span>↗</span>
-                </div>
-                <a href={`/projects/${linkedProject.id}/`} class="group block p-4">
-                  <p class="text-sm font-medium transition-colors group-hover:text-signal">
-                    {linkedProject.data.title}
-                  </p>
-                  <p class="mt-1 text-xs leading-relaxed text-muted">{linkedProject.data.summary}</p>
-                </a>
-              </div>
+              <a
+                href={`/projects/${linkedProject.id}/`}
+                class="group block rounded-[24px] border border-line bg-surface p-5 transition-all hover:-translate-y-1 hover:border-line-strong"
+              >
+                <p class="text-xs font-extrabold uppercase tracking-[0.14em] text-dim">Linked project</p>
+                <p class="mt-2 font-display text-xl font-semibold transition-colors group-hover:text-accent">
+                  {linkedProject.data.title}
+                </p>
+                <p class="mt-1.5 text-xs leading-relaxed text-muted">
+                  {linkedProject.data.summary}
+                </p>
+              </a>
             )
           }
-          <div>
-            <p class="mono-label mb-2">Entry</p>
-            <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-dim">
-              F.{String(index + 1).padStart(2, '0')} / {String(all.length).padStart(2, '0')}
-            </p>
-          </div>
+          <a href="/feed/" class="link text-sm">← All entries</a>
         </div>
       </aside>
 
-      <div class="md:col-span-8 md:col-start-5">
+      <div>
         <div class="prose">
           <Content />
         </div>
 
-        <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-          <a href="/feed/" class="link-arrow">← All entries</a>
-          {
-            older && (
-              <a href={`/feed/${older.id}/`} class="text-right">
-                <span class="mono-label block">Older</span>
-                <span class="text-sm text-muted transition-colors hover:text-paper">{older.data.title}</span>
+        {
+          older && (
+            <div class="mt-12 border-t border-line pt-6">
+              <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-dim">Older entry</span>
+              <a href={`/feed/${older.id}/`} class="link mt-2 block">
+                {older.data.title}
               </a>
-            )
-          }
-        </div>
+            </div>
+          )
+        }
       </div>
     </div>
   </article>

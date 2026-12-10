@@ -1,71 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Abstract isometric block diagram">
-  <defs>
-    <pattern id="g1" width="80" height="80" patternUnits="userSpaceOnUse">
-      <path d="M80 0H0V80" fill="none" stroke="#191d20" stroke-width="1"/>
-    </pattern>
-    <pattern id="g2" width="400" height="400" patternUnits="userSpaceOnUse">
-      <path d="M400 0H0V400" fill="none" stroke="#262b2f" stroke-width="1"/>
-    </pattern>
-    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#0a0b0c" stop-opacity="0"/>
-      <stop offset="1" stop-color="#0a0b0c" stop-opacity=".85"/>
-    </linearGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Isometric game blocks floating over a sunny sea">
+  <rect width="1600" height="1000" fill="#f7f1e6"/>
 
-  <rect width="1600" height="1000" fill="#0a0b0c"/>
-  <rect width="1600" height="1000" fill="url(#g1)"/>
-  <rect width="1600" height="1000" fill="url(#g2)"/>
+  <circle cx="1320" cy="210" r="112" fill="#ffc857"/>
+  <circle cx="1320" cy="210" r="150" fill="none" stroke="#ffc857" stroke-opacity="0.35" stroke-width="3"/>
 
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#6f767d" letter-spacing="5">
-    <text x="64" y="86">P.01 / SYS.BLOCKS</text>
-    <text x="64" y="118" fill="#3b4247">ROBLOX — GAMEPLAY SYSTEMS</text>
+  <g stroke="#2f8f8a" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" fill="none">
+    <path d="M250 190c22-18 44-18 66 0"/>
+    <path d="M312 228c16-13 32-13 48 0"/>
+    <path d="M1010 150c18-15 36-15 54 0"/>
   </g>
 
-  <!-- stacked isometric blocks -->
-  <g transform="translate(720 430)">
-    <g stroke="#2e3438" fill="#0f1112">
-      <polygon points="0,0 180,90 0,180 -180,90"/>
-      <polygon points="-180,90 0,180 0,300 -180,210"/>
-      <polygon points="180,90 0,180 0,300 180,210"/>
-    </g>
-    <g stroke="#ff5f2e" fill="none" stroke-width="2">
-      <polygon points="0,0 180,90 0,180 -180,90"/>
-    </g>
+  <rect y="720" width="1600" height="280" fill="#2f8f8a"/>
+  <path d="M0 720c160-34 320-34 480 0s320 34 480 0 320-34 480 0 160 20 160 20v280H0Z" fill="#3aa29a"/>
+  <g stroke="#f7f1e6" stroke-linecap="round" fill="none">
+    <path d="M170 800c55-12 110-12 165 0" stroke-opacity="0.5" stroke-width="6"/>
+    <path d="M1080 840c60-13 120-13 180 0" stroke-opacity="0.4" stroke-width="6"/>
+    <path d="M420 910c70-14 140-14 210 0" stroke-opacity="0.28" stroke-width="7"/>
+  </g>
 
-    <g transform="translate(0 -150)" stroke="#2e3438" fill="#0f1112">
-      <polygon points="0,0 130,65 0,130 -130,65"/>
-      <polygon points="-130,65 0,130 0,215 -130,150"/>
-      <polygon points="130,65 0,130 0,215 130,150"/>
+  <g transform="translate(760 500)">
+    <g stroke="#103038" stroke-width="9" stroke-linejoin="round">
+      <g fill="#fffcf5">
+        <path d="M0 0 190 95 0 190-190 95Z"/>
+        <path d="M-190 95 0 190v130l-190-95Z"/>
+        <path d="M190 95 0 190v130l190-95Z"/>
+      </g>
+      <g transform="translate(0 -155)">
+        <path d="M0 0 140 70 0 140-140 70Z" fill="#ffd9cd"/>
+        <path d="M-140 70 0 140v100l-140-70Z" fill="#ffb59f"/>
+        <path d="M140 70 0 140v100l140-70Z" fill="#ff8a68"/>
+      </g>
+      <g transform="translate(160 -280)">
+        <path d="M0 0 90 45 0 90-90 45Z" fill="#d7f0ea"/>
+        <path d="M-90 45 0 90v65l-90-45Z" fill="#9adbd1"/>
+        <path d="M90 45 0 90v65l90-45Z" fill="#5cc0b6"/>
+      </g>
     </g>
-    <g transform="translate(0 -150)" stroke="#e9e6de" fill="none">
-      <polygon points="0,0 130,65 0,130 -130,65"/>
-    </g>
-
-    <g transform="translate(150 -270)" stroke="#2e3438" fill="#0f1112">
-      <polygon points="0,0 90,45 0,90 -90,45"/>
-      <polygon points="-90,45 0,90 0,150 -90,105"/>
-      <polygon points="90,45 0,90 0,150 90,105"/>
-    </g>
-    <g transform="translate(150 -270)" stroke="#ff5f2e" fill="none">
-      <polygon points="0,0 90,45 0,90 -90,45"/>
+    <g fill="#103038" opacity="0.18">
+      <ellipse cx="0" cy="350" rx="260" ry="34"/>
     </g>
   </g>
 
-  <!-- measurement marks -->
-  <g stroke="#3b4247">
-    <path d="M340 800h270" />
-    <path d="M340 790v20M610 790v20M475 790v10" />
-    <path d="M1120 250v230" />
-    <path d="M1110 250h20M1110 480h20M1110 365h10" />
+  <g fill="#103038" opacity="0.55">
+    <circle cx="300" cy="470" r="7"/>
+    <circle cx="340" cy="510" r="4"/>
+    <circle cx="1180" cy="520" r="5"/>
   </g>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#6f767d" letter-spacing="3">
-    <text x="380" y="836">COMBAT</text>
-    <text x="520" y="836">ECONOMY</text>
-    <text x="1132" y="300">PROGRESSION</text>
-    <text x="1132" y="456">RETENTION</text>
-    <text x="64" y="948" fill="#3b4247">YAIRO / 2026</text>
-    <text x="1400" y="948" fill="#3b4247">FIG. 01</text>
-  </g>
-
-  <rect y="700" width="1600" height="300" fill="url(#fade)"/>
 </svg>
