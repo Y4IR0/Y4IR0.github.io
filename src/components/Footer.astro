@@ -4,44 +4,44 @@ import { site } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-24 bg-fg text-bg">
+<footer class="mt-24 border-t border-line bg-deep">
   <div class="wrap">
-    <div class="flex flex-col gap-8 border-b border-bg/15 py-14 md:flex-row md:items-end md:justify-between md:py-20">
+    <div class="flex flex-col gap-8 border-b border-line py-14 md:flex-row md:items-end md:justify-between md:py-20">
       <div>
-        <p class="eyebrow text-sun">Say hello</p>
+        <p class="eyebrow">Say hello</p>
         <a href="/contact/" class="display mt-4 block text-[clamp(2rem,4.5vw,3.5rem)]">
           Let's make something fun
           <span class="text-accent" aria-hidden="true">↗</span>
         </a>
-            <p class="mt-4 max-w-md text-sm leading-relaxed text-bg/80">
-              Gameplay systems, tools, or the interface around them. I'm open to internships and
-              freelance work.
-            </p>
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-muted">
+          Gameplay systems, shaders, or the interface around them. I'm open to internships and
+          freelance work.
+        </p>
       </div>
-      <a href="/contact/" class="btn border-bg/30 bg-transparent text-bg hover:bg-bg hover:text-fg">
+      <a href="/contact/" class="btn btn--accent">
         Get in touch
       </a>
     </div>
 
     <div class="grid gap-8 py-10 sm:grid-cols-3">
       <div>
-        <p class="mb-3 text-xs font-extrabold uppercase tracking-[0.14em] text-bg/65">Explore</p>
+        <p class="mb-3 text-xs font-extrabold uppercase tracking-[0.14em] text-dim">Explore</p>
         <ul class="space-y-2 text-sm font-semibold">
-          <li><a class="text-bg/75 transition-colors hover:text-bg" href="/projects/">Projects</a></li>
-          <li><a class="text-bg/75 transition-colors hover:text-bg" href="/feed/">Feed</a></li>
-          <li><a class="text-bg/75 transition-colors hover:text-bg" href="/timeline/">Timeline</a></li>
-          <li><a class="text-bg/75 transition-colors hover:text-bg" href="/about/">About</a></li>
+          <li><a class="text-muted transition-colors hover:text-fg" href="/projects/">Projects</a></li>
+          <li><a class="text-muted transition-colors hover:text-fg" href="/feed/">Feed</a></li>
+          <li><a class="text-muted transition-colors hover:text-fg" href="/timeline/">Timeline</a></li>
+          <li><a class="text-muted transition-colors hover:text-fg" href="/about/">About</a></li>
         </ul>
       </div>
 
       <div>
-        <p class="mb-3 text-xs font-extrabold uppercase tracking-[0.14em] text-bg/65">Elsewhere</p>
+        <p class="mb-3 text-xs font-extrabold uppercase tracking-[0.14em] text-dim">Elsewhere</p>
         <ul class="space-y-2 text-sm font-semibold">
           {
             site.socials.map((social) => (
               <li>
                 <a
-                  class="text-bg/75 transition-colors hover:text-bg"
+                  class="text-muted transition-colors hover:text-fg"
                   href={social.url}
                   target="_blank"
                   rel="me noopener noreferrer"
@@ -52,7 +52,7 @@ const year = new Date().getFullYear();
             ))
           }
           <li>
-            <a class="text-bg/75 transition-colors hover:text-bg" href={`mailto:${site.email}`}>
+            <a class="text-muted transition-colors hover:text-fg" href={`mailto:${site.email}`}>
               Email
             </a>
           </li>
@@ -60,18 +60,18 @@ const year = new Date().getFullYear();
       </div>
 
       <div>
-        <p class="mb-3 text-xs font-extrabold uppercase tracking-[0.14em] text-bg/65">Currently</p>
-        <p class="flex items-center gap-2 text-sm text-bg/75">
+        <p class="mb-3 text-xs font-extrabold uppercase tracking-[0.14em] text-dim">Currently</p>
+        <p class="flex items-center gap-2 text-sm text-muted">
           <span class="h-2 w-2 rounded-full bg-sea" aria-hidden="true"></span>
           Open to work
         </p>
-        <p class="mt-2 text-sm text-bg/70">{site.location}</p>
-        <p class="mt-1 text-sm text-bg/70">Local time <span id="local-time">--:--</span></p>
+        <p class="mt-2 text-sm text-muted">{site.location}</p>
+        <p class="mt-1 text-sm text-muted">Local time <span id="local-time">--:--</span></p>
       </div>
     </div>
 
     <div
-      class="flex flex-col gap-2 border-t border-bg/15 py-5 text-xs font-semibold text-bg/65 sm:flex-row sm:items-center sm:justify-between"
+      class="flex flex-col gap-2 border-t border-line py-5 text-xs font-semibold text-dim sm:flex-row sm:items-center sm:justify-between"
     >
       <p>© {year} {site.name}</p>
       <p>Built with Astro · Hosted on GitHub Pages · {site.domain}</p>

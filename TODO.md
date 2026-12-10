@@ -1,7 +1,6 @@
 # Placeholder content to replace
 
-The site is fully wired. These are the parts that are plausible-but-invented and should be replaced
-with real information before sharing the link widely.
+The real project and bio content is in place. These are the remaining unknowns.
 
 ## Hero
 
@@ -9,31 +8,38 @@ with real information before sharing the link widely.
       `public/media/ocean-poster.svg` is a generated placeholder.
 - [ ] Replace the poster with a real still frame if you want a specific first image.
 
+## Dates
+
+Only the month is shown on the site. These are estimates and should be corrected:
+
+- [ ] Timeline: 2016 start, 2023 secondary school, 2024 Saxion, Nov 2024 Star™Cooking,
+      May 2025 Get Me Out, Nov 2025 Fish Trash, Feb 2026 FFT ocean.
+- [ ] Project dates: Star™Cooking (Nov 2024), Get Me Out (May 2025), Fish Trash (Nov 2025),
+      FFT ocean (Feb 2026).
+- [ ] Feed post months.
+
 ## Content
 
-- [ ] `src/data/timeline.ts` — confirm/replace every date. Currently approximate:
-      2018 Roblox start, 2021 shipping experiences, 2023 secondary school, 2024 Saxion,
-      2025 first team project/jam, 2026 portfolio rebuild.
-- [ ] `src/content/projects/roblox-systems.md` — real project name, scope, links, images.
-- [ ] `src/content/projects/cmgt-team-project.md` — real project name, team, outcome, links.
-- [ ] `src/content/projects/game-jam-entry.md` — real jam name, date, itch.io URL.
-- [ ] `src/content/projects/engine-tooling.md` — keep only if it reflects the real tool.
-- [ ] `src/content/feed/*.md` — four seeded devlog entries; rewrite in your own voice or delete.
-- [ ] `src/data/site.ts` — confirm email, LinkedIn URL, itch.io URL.
-- [ ] `src/pages/about.astro` — replace the "Photo coming soon" gradient block with a real photo
-      and adjust the bio to your actual experience.
+- [ ] FFT ocean write-up: replace the "what's working / what's next" sections with the real
+      implementation details (technique, stack, performance numbers, screenshots).
+- [ ] Confirm the itch.io links:
+      `file-missing.itch.io/fish-trash`, `aaisuchi.itch.io/get-me-out`,
+      `aaisuchi.itch.io/starcooking`.
+- [ ] Add a GitHub link for the FFT ocean if it is public.
+- [ ] Decide whether a LinkedIn URL should be added to `src/data/site.ts` (currently only GitHub
+      and itch.io are listed).
 
 ## Images
 
-The four project covers in `src/assets/projects/` are generated illustrations, not real
-screenshots. Replace them with screenshots or renders (1600×1000 or larger, PNG/JPG). Keep the same
-filenames or update `cover:` in each Markdown file.
+The four project covers in `src/assets/projects/` are generated illustrations, not screenshots.
+Replace them with real screenshots or renders (1600×1000 or larger). Keep the filenames or update
+`cover:` in each Markdown file.
 
-Add project galleries by putting images in `src/assets/projects/<project>/` and listing them under
+Add galleries by putting images in `src/assets/projects/<project>/` and listing them under
 `gallery:`. The lightbox works automatically.
 
-Recommended: a portrait photo at 800×1000 (4:5), and `public/og.png` regenerated if the name or role
-changes.
+- [ ] Replace the "Photo coming soon" block on `/about/` and the home page with a real portrait.
+- [ ] Regenerate `public/og.png` if the name or role changes.
 
 ## Optional next steps
 

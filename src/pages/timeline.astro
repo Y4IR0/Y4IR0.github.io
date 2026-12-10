@@ -3,13 +3,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Timeline from '../components/Timeline.astro';
 import { timeline, typeLabels } from '../data/timeline';
 
-const sorted = [...timeline].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+const sorted = [...timeline].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
 const types = Object.entries(typeLabels) as [keyof typeof typeLabels, string][];
 ---
 
 <BaseLayout
   title="Timeline"
-  description="The path so far: from Roblox Studio and Lua to Creative Media & Game Technologies at Saxion."
+  description="The path so far: first experiments at age 10, team projects at Saxion, and a current shader project."
 >
   <section class="wrap py-14 md:py-20">
     <p class="eyebrow">Timeline</p>
@@ -24,7 +24,7 @@ const types = Object.entries(typeLabels) as [keyof typeof typeLabels, string][];
     <div class="mt-7 flex flex-wrap items-center gap-3">
       {
         types.map(([type, label]) => (
-          <span class="flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1.5">
+          <span class="flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-1.5">
             <span
               class="h-2.5 w-2.5 rounded-full"
               style={`background: ${

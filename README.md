@@ -1,7 +1,7 @@
 # yairo.dev
 
-Portfolio of Yairo Klarenbeek — game engineer and designer. Built with Astro, deployed to GitHub
-Pages, served at `https://yairo.dev`.
+Portfolio of Yairo Klarenbeek — gameplay programmer. Built with Astro, deployed to GitHub Pages,
+served at `https://yairo.dev`.
 
 ## Commands
 
@@ -18,7 +18,7 @@ npm run check      # Astro + TypeScript checks
 
 ## The ocean hero
 
-The top of the home page is a full-width video slot with a generated poster fallback.
+The top of the home page is a full-width media slot with a generated dark-ocean poster fallback.
 
 - **Video:** drop a muted, looping clip at `public/media/ocean.mp4` (H.264 MP4, 8–15 seconds,
   ideally under ~15 MB). It activates automatically on the next build — no code change.
@@ -26,7 +26,7 @@ The top of the home page is a full-width video slot with a generated poster fall
   `<OceanHero videoSrc="/media/ocean.gif" mediaType="image" />`
 - **Fallback:** `public/media/ocean-poster.svg` is shown whenever no video exists. Replace it with a
   still frame if you want a specific first image.
-- `prefers-reduced-motion` pauses the video automatically.
+- `prefers-reduced-motion` pauses the video.
 - Component: `src/components/OceanHero.astro`.
 
 ## Structure
@@ -61,6 +61,7 @@ The projects section on the home page and `/projects/` share `ProjectExplorer.as
 - everything is client-side, so the page stays static
 
 Cards are generated from Markdown — picture, title, description, tags. No manual card list.
+Use the `Programming` and `Design` tags to separate engineering work from design work.
 
 ## Adding a project
 
@@ -77,7 +78,7 @@ team: 4 people
 duration: 6 weeks
 status: In progress
 tools: [Unity, C#]
-tags: [Engineering, Game]
+tags: [Programming, Design, Study]
 cover: ../../assets/projects/my-project/cover.png
 gallery:
   - ../../assets/projects/my-project/01.png
@@ -88,16 +89,16 @@ links:
 Markdown body.
 ```
 
-Cards, project pages, the sitemap and the feed update automatically. Unknown fields fail the build,
-so typos are caught early. `featured` is still supported in content, but the explorer sorts by date.
+Only the month is shown on the site, but `date` still needs a full ISO value for sorting (set the
+day to `01`). Cards, project pages, the sitemap and the feed update automatically.
 
 ## Adding a feed entry
 
-Create `src/content/feed/2026-02-01-my-entry.md`:
+Create `src/content/feed/2026-02-my-entry.md`:
 
 ```yaml
 ---
-title: My entry
+title: "My entry"
 date: 2026-02-01
 summary: Preview text used on cards and in RSS.
 tags: [Devlog]
@@ -106,6 +107,8 @@ draft: false          # true hides it from the site and RSS
 ---
 Body.
 ```
+
+Dates are displayed as month + year only. Keep the filename and `date` on the same month.
 
 ## Editing the timeline
 
@@ -116,26 +119,30 @@ Edit `src/data/timeline.ts`:
   date: '2026-02-01',
   title: 'Something happened',
   type: 'education' | 'project' | 'career' | 'milestone',
-  body: 'One or two sentences.',
-  meta: 'Optional label',
+  body: 'One sentence.',
+  project: 'my-project',   // optional button to the project page
 }
 ```
+
+The timeline is a centered tree on desktop: cards alternate left and right, connected to a central
+rail. On mobile it collapses to a single left rail.
 
 ## Design tokens
 
 All colors, fonts and radii live at the top of `src/styles/global.css` in the `@theme` block:
 
 ```css
---color-bg: #f7f1e6;      /* sand */
---color-surface: #fffcf5;
---color-fg: #103038;      /* deep ocean */
+--color-bg: #0b1114;      /* near-black teal */
+--color-surface: #111a1e;
+--color-fg: #eef3f0;
 --color-accent: #ff6b4a;  /* coral */
---color-sea: #1c736f;
+--color-sea: #4fd1c5;
 --color-sun: #ffc857;
+--radius-card: 12px;
 ```
 
-Changing the accent or swapping the display font is a small edit — components use the tokens, not
-hard-coded colors.
+The design uses small radii on purpose; change `--radius-card` and the `.btn`/`.chip` radii if you
+want a different feel.
 
 ## Deploy
 

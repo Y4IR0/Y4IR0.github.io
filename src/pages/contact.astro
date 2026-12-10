@@ -10,17 +10,17 @@ import { site } from '../data/site';
   <section class="wrap py-14 md:py-20">
     <p class="eyebrow">Contact</p>
     <h1 class="display mt-4 text-[clamp(2.75rem,7vw,5rem)]">
-      Let's talk about<br />
-      your next game.
+      Need a gameplay<br />
+      programmer?
     </h1>
     <p class="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-      Internships, freelance work, a project that needs a systems person, or a question about
-      something I wrote. Email is the fastest route.
+      Internships, freelance work, a project that needs gameplay systems or shaders, or a question
+      about something I wrote. Email is the fastest route.
     </p>
 
     <a
       href={`mailto:${site.email}`}
-      class="group mt-9 inline-flex flex-wrap items-center gap-3 rounded-full border border-line bg-surface px-6 py-4 text-xl font-bold transition-colors hover:border-accent hover:bg-accent-soft sm:text-2xl"
+      class="group mt-9 inline-flex flex-wrap items-center gap-3 rounded-lg border border-line bg-surface px-6 py-4 text-xl font-bold transition-colors hover:border-accent hover:bg-accent-soft sm:text-2xl"
     >
       {site.email}
       <span class="text-accent transition-transform group-hover:translate-x-1" aria-hidden="true">↗</span>
@@ -37,7 +37,7 @@ import { site } from '../data/site';
               href={social.url}
               target="_blank"
               rel="me noopener noreferrer"
-              class="group flex items-center justify-between gap-4 rounded-[24px] border border-line bg-surface p-5 transition-all hover:-translate-y-1 hover:border-line-strong"
+              class="group flex items-center justify-between gap-4 rounded-xl border border-line bg-surface p-5 transition-all hover:-translate-y-1 hover:border-line-strong"
             >
               <div>
                 <p class="font-display text-lg font-semibold transition-colors group-hover:text-accent">
@@ -51,7 +51,7 @@ import { site } from '../data/site';
         }
       </div>
 
-      <div class="mt-6 rounded-[24px] bg-accent-soft p-6">
+      <div class="mt-6 rounded-xl border border-line bg-surface p-6">
         <p class="font-display text-lg font-semibold">What to include</p>
         <p class="mt-2 text-sm leading-relaxed text-muted">
           A sentence about what you're making, what you need, and roughly when. If it's a role, the
@@ -62,7 +62,7 @@ import { site } from '../data/site';
 
     <aside>
       <h2 class="font-display text-2xl">Details</h2>
-      <dl class="mt-4 divide-y divide-line rounded-[24px] border border-line bg-surface px-5 text-sm">
+      <dl class="mt-4 divide-y divide-line rounded-xl border border-line bg-surface px-5 text-sm">
         <div class="py-4">
           <dt class="text-xs font-extrabold uppercase tracking-[0.12em] text-dim">Location</dt>
           <dd class="mt-1">{site.location}</dd>

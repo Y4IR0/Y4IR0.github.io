@@ -8,16 +8,16 @@ interface Props {
 const { post } = Astro.props;
 const { title, date, summary, tags } = post.data;
 
-const day = date.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+const month = date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
 ---
 
 <a
   href={`/feed/${post.id}/`}
-  class="group block rounded-[24px] border border-line bg-surface p-5 transition-all duration-200 hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_22px_40px_-30px_rgba(16,48,56,0.5)]"
+  class="group block rounded-xl border border-line bg-surface p-5 transition-all duration-200 hover:-translate-y-1 hover:border-line-strong hover:shadow-[0_22px_40px_-30px_rgba(0,0,0,0.8)]"
 >
   <div class="flex flex-wrap items-center gap-2">
-    <time datetime={date.toISOString()} class="rounded-full bg-accent-soft px-3 py-1 text-xs font-extrabold text-fg">
-      {day}
+    <time datetime={date.toISOString().slice(0, 7)} class="rounded-md bg-accent-soft px-3 py-1 text-xs font-extrabold text-fg">
+      {month}
     </time>
     {tags.map((tag) => <span class="chip">{tag}</span>)}
   </div>

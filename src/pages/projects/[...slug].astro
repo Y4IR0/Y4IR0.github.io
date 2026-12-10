@@ -73,7 +73,7 @@ const isActive = /progress|prototype|ongoing/i.test(status);
         }
       </div>
 
-      <aside class="rounded-[28px] border border-line bg-surface p-6">
+      <aside class="rounded-xl border border-line bg-surface p-6">
         <p class="text-xs font-extrabold uppercase tracking-[0.14em] text-dim">Project details</p>
         <dl class="mt-4 divide-y divide-line text-sm">
           <div class="flex items-start justify-between gap-6 py-3">
@@ -125,7 +125,7 @@ const isActive = /progress|prototype|ongoing/i.test(status);
   </section>
 
   <div class="wrap">
-    <div class="overflow-hidden rounded-[32px] border border-line bg-surface">
+    <div class="overflow-hidden rounded-2xl border border-line bg-surface">
       <Image
         src={cover}
         alt={`${title} cover`}
@@ -138,11 +138,11 @@ const isActive = /progress|prototype|ongoing/i.test(status);
 
   <section class="wrap grid gap-10 py-12 md:grid-cols-[0.55fr_1.45fr] md:gap-14 md:py-16">
     <div class="hidden md:block">
-      <div class="sticky top-24 rounded-[24px] bg-surface-2/70 p-5">
+      <div class="sticky top-24 rounded-xl bg-surface-2 p-5">
         <p class="text-xs font-extrabold uppercase tracking-[0.14em] text-dim">In short</p>
         <p class="mt-2 text-sm leading-relaxed text-muted">{summary}</p>
         <div class="mt-4 tag-row">
-          {tags.map((tag) => <span class="chip bg-surface">{tag}</span>)}
+          {tags.map((tag) => <span class="chip">{tag}</span>)}
         </div>
       </div>
     </div>
@@ -169,7 +169,7 @@ const isActive = /progress|prototype|ongoing/i.test(status);
         previous ? (
           <a
             href={`/projects/${previous.id}/`}
-            class="group rounded-[24px] border border-line bg-bg p-6 transition-all hover:-translate-y-1 hover:border-line-strong"
+            class="group rounded-xl border border-line bg-bg p-6 transition-all hover:-translate-y-1 hover:border-line-strong"
           >
             <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-dim">Previous</span>
             <p class="mt-2 font-display text-2xl font-semibold transition-colors group-hover:text-accent">
@@ -177,7 +177,7 @@ const isActive = /progress|prototype|ongoing/i.test(status);
             </p>
           </a>
         ) : (
-          <div class="rounded-[24px] border border-dashed border-line p-6 text-sm font-semibold text-muted">
+          <div class="rounded-xl border border-dashed border-line p-6 text-sm font-semibold text-muted">
             This is the oldest entry.
           </div>
         )
@@ -186,7 +186,7 @@ const isActive = /progress|prototype|ongoing/i.test(status);
         next ? (
           <a
             href={`/projects/${next.id}/`}
-            class="group rounded-[24px] border border-line bg-bg p-6 transition-all hover:-translate-y-1 hover:border-line-strong md:text-right"
+            class="group rounded-xl border border-line bg-bg p-6 transition-all hover:-translate-y-1 hover:border-line-strong md:text-right"
           >
             <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-dim">Next</span>
             <p class="mt-2 font-display text-2xl font-semibold transition-colors group-hover:text-accent">
@@ -194,7 +194,7 @@ const isActive = /progress|prototype|ongoing/i.test(status);
             </p>
           </a>
         ) : (
-          <div class="rounded-[24px] border border-dashed border-line p-6 text-sm font-semibold text-muted md:text-right">
+          <div class="rounded-xl border border-dashed border-line p-6 text-sm font-semibold text-muted md:text-right">
             This is the latest entry.
           </div>
         )

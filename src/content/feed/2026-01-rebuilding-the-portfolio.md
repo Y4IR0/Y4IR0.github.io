@@ -1,6 +1,6 @@
 ---
 title: Rebuilding this portfolio as a static site
-date: 2026-01-14
+date: 2026-01-01
 summary: The old site was a theme I fought with. This one is a small Astro project I actually understand, deployed for free on GitHub Pages.
 tags: [Meta, Astro]
 draft: false

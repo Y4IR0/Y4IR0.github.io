@@ -29,11 +29,8 @@ const older = all[index + 1];
 const projects = project ? await getCollection('projects') : [];
 const linkedProject = projects.find((entry) => entry.id === project);
 
-const dateLabel = date.toLocaleDateString('en-GB', {
-  day: '2-digit',
-  month: 'long',
-  year: 'numeric',
-});
+const dateLabel = date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+const monthValue = date.toISOString().slice(0, 7);
 ---
 
 <BaseLayout
@@ -59,7 +56,7 @@ const dateLabel = date.toLocaleDateString('en-GB', {
 
       <div class="mt-7 max-w-3xl">
         <div class="flex flex-wrap items-center gap-2">
-          <time datetime={date.toISOString()} class="rounded-full bg-accent-soft px-3 py-1 text-xs font-extrabold text-fg">
+          <time datetime={monthValue} class="rounded-md bg-accent-soft px-3 py-1 text-xs font-extrabold text-fg">
             {dateLabel}
           </time>
           <span class="chip">{readingTime} min read</span>
@@ -81,7 +78,7 @@ const dateLabel = date.toLocaleDateString('en-GB', {
             linkedProject && (
               <a
                 href={`/projects/${linkedProject.id}/`}
-                class="group block rounded-[24px] border border-line bg-surface p-5 transition-all hover:-translate-y-1 hover:border-line-strong"
+                class="group block rounded-xl border border-line bg-surface p-5 transition-all hover:-translate-y-1 hover:border-line-strong"
               >
                 <p class="text-xs font-extrabold uppercase tracking-[0.14em] text-dim">Linked project</p>
                 <p class="mt-2 font-display text-xl font-semibold transition-colors group-hover:text-accent">

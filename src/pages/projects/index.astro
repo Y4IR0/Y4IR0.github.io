@@ -24,6 +24,7 @@ const projects = (await getCollection('projects')).sort(
   </section>
 
   <section class="wrap pb-16 md:pb-24">
+    <h2 class="sr-only">All projects</h2>
     <ProjectExplorer projects={projects} />
   </section>
 </BaseLayout>

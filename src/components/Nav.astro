@@ -15,7 +15,7 @@ const isActive = (href: string) => path.startsWith(href);
   <div class="wrap flex h-[72px] items-center justify-between gap-3">
     <a href="/" class="group flex items-center gap-2.5" aria-label="Yairo Klarenbeek — home">
       <span
-        class="grid h-9 w-9 place-items-center rounded-full bg-fg text-bg transition-transform group-hover:-rotate-6"
+        class="grid h-9 w-9 place-items-center rounded-lg bg-surface-2 text-accent transition-transform group-hover:-rotate-6"
       >
         <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
           <path d="M2.5 12.5c2.2 0 2.2-2.6 4.4-2.6s2.2 2.6 4.4 2.6 2.2-2.6 4.4-2.6 2.2 2.6 4.4 2.6" />
@@ -32,9 +32,9 @@ const isActive = (href: string) => path.startsWith(href);
             href={link.href}
             aria-current={isActive(link.href) ? 'page' : undefined}
             class:list={[
-              'rounded-full px-3.5 py-2 text-sm font-bold transition-colors',
+              'rounded-lg px-3.5 py-2 text-sm font-bold transition-colors',
               isActive(link.href)
-                ? 'bg-fg text-bg'
+                ? 'bg-surface-2 text-fg'
                 : 'text-muted hover:bg-surface hover:text-fg',
             ]}
           >

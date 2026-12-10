@@ -24,29 +24,17 @@ const milestones = timeline.slice(-4);
 <BaseLayout>
   <OceanHero />
 
-  <div class="bg-surface">
-    <svg
-      class="block h-10 w-full text-bg md:h-14"
-      viewBox="0 0 1440 64"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-    >
-      <path
-        fill="currentColor"
-        d="M0 34c120-28 240-28 360 0s240 28 360 0 240-28 360 0 240 28 360 0v30H0Z"
-      ></path>
-    </svg>
-
-    <section id="projects" class="wrap scroll-mt-24 pb-16 pt-6 md:pb-24">
+  <section id="projects" class="scroll-mt-20 border-y border-line bg-surface py-16 md:py-24">
+    <div class="wrap">
       <SectionHead
         title="Projects"
-        note="Games, tools and experiments. Pick a tag to narrow it down, or flip the sort order."
+        note="Games, shaders and experiments. Pick a tag to narrow it down, or flip the sort order."
         href="/projects/"
         linkLabel="All projects"
       />
       <ProjectExplorer projects={projects} />
-    </section>
-  </div>
+    </div>
+  </section>
 
   <section class="wrap py-16 md:py-24">
     <SectionHead
@@ -64,7 +52,7 @@ const milestones = timeline.slice(-4);
     </div>
   </section>
 
-  <section class="bg-surface py-16 md:py-24">
+  <section class="border-y border-line bg-surface py-16 md:py-24">
     <div class="wrap">
       <SectionHead
         title="How I got here"
@@ -78,37 +66,35 @@ const milestones = timeline.slice(-4);
 
   <section class="wrap py-16 md:py-24">
     <div class="grid items-center gap-10 md:grid-cols-[0.85fr_1fr] md:gap-16">
-      <div class="relative aspect-[4/5] overflow-hidden rounded-[32px] bg-[linear-gradient(180deg,#cdeee9_0%,#67bdb6_45%,#1f6b72_78%,#103038_100%)]">
-        <div class="absolute right-7 top-7 h-16 w-16 rounded-full bg-sun shadow-[0_0_0_10px_rgba(255,200,87,0.18)]" aria-hidden="true"></div>
-        <svg class="absolute bottom-0 left-0 w-full" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 70c50-24 100-24 150 0s100 24 150 0 70-18 100-10v90H0Z" fill="#f7f1e6" opacity="0.35"></path>
-          <path d="M0 100c60-22 120-22 180 0s120 22 180 0 30-6 40-4v54H0Z" fill="#f7f1e6" opacity="0.55"></path>
-        </svg>
-        <span class="absolute bottom-5 left-5 rounded-full bg-bg/90 px-3 py-1.5 text-xs font-extrabold text-fg">
+      <div class="relative aspect-[4/5] overflow-hidden rounded-2xl border border-line bg-[linear-gradient(160deg,#172428_0%,#101c20_55%,#0b1114_100%)]">
+        <div class="absolute right-7 top-7 h-16 w-16 rounded-full bg-accent/80" aria-hidden="true"></div>
+        <div class="absolute -bottom-16 -left-16 h-56 w-56 rounded-full border border-sea/30" aria-hidden="true"></div>
+        <span class="absolute bottom-5 left-5 rounded-md bg-bg/90 px-3 py-1.5 text-xs font-extrabold text-fg">
           Photo coming soon
         </span>
       </div>
 
       <div>
-        <h2 class="display text-3xl md:text-5xl">Engineer first, designer second.</h2>
+        <h2 class="display text-3xl md:text-5xl">Gameplay programmer.</h2>
         <div class="mt-5 space-y-4 text-base leading-relaxed text-muted">
           <p>
-            I started in Roblox Studio, scripting mechanics before I knew what a design pattern was.
-            I still get the most satisfaction from the moment a system clicks: the input, the
-            feedback, the edge cases, the feel.
+            I've been making games since I was around 10, and I started studying Creative Media &amp;
+            Game Technologies at Saxion in 2024. Most of my work is gameplay: systems, interactions,
+            and the UI that explains them.
           </p>
           <p>
-            At Saxion I learned to work with multidisciplinary teams, scope realistically, and defend
-            design decisions with playtests instead of opinions. I lean engineering, but I care about
-            how it looks and reads.
+            Lately I've been pushing into shader programming. My current technical showcase is a
+            real-time FFT ocean, built from a wave spectrum instead of a hand-authored water shader.
           </p>
         </div>
         <div class="mt-6 flex flex-wrap gap-2">
-          <span class="chip">Gameplay programming</span>
-          <span class="chip">Prototyping</span>
-          <span class="chip">Tooling</span>
-          <span class="chip">UI / UX</span>
-          <span class="chip">Systems design</span>
+          <span class="chip">Programming</span>
+          <span class="chip">Shader programming</span>
+          <span class="chip">C#</span>
+          <span class="chip">C++</span>
+          <span class="chip">Python</span>
+          <span class="chip">Lua</span>
+          <span class="chip">Unity</span>
         </div>
         <a href="/about/" class="btn mt-7">More about me</a>
       </div>

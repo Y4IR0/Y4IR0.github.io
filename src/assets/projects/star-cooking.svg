@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="A pan with a star, steam and a recipe card">
+  <defs>
+    <pattern id="dots" width="56" height="56" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#eef3f0" opacity="0.06"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#0b1114"/>
+  <rect width="1600" height="1000" fill="url(#dots)"/>
+  <circle cx="1260" cy="210" r="86" fill="#ffc857" opacity="0.9"/>
+
+  <g fill="none" stroke="#4fd1c5" stroke-width="7" stroke-linecap="round" opacity="0.5">
+    <path d="M560 250c-50 40 50 70 0 110s50 70 0 110"/>
+    <path d="M680 220c-50 40 50 70 0 110s50 70 0 110"/>
+    <path d="M800 255c-50 40 50 70 0 110s50 70 0 110"/>
+  </g>
+
+  <g transform="translate(620 640)">
+    <ellipse cx="0" cy="140" rx="430" ry="42" fill="#000" opacity="0.35"/>
+    <path d="M-360-40h720l-60 150c-10 24-32 40-60 40H-240c-28 0-50-16-60-40Z" fill="#172428" stroke="#eef3f0" stroke-width="9"/>
+    <ellipse cx="0" cy="-40" rx="360" ry="80" fill="#111a1e" stroke="#eef3f0" stroke-width="9"/>
+    <ellipse cx="0" cy="-40" rx="300" ry="60" fill="#0b1114"/>
+    <path d="M360-40h260c30 0 50 20 50 44s-20 44-50 44H420" fill="none" stroke="#eef3f0" stroke-width="9" stroke-linecap="round"/>
+
+    <path d="M0-120l34 70 76 12-55 54 13 76-68-36-68 36 13-76-55-54 76-12Z" fill="#ffc857"/>
+    <circle cx="-170" cy="-30" r="18" fill="#ff6b4a"/>
+    <circle cx="170" cy="-55" r="12" fill="#4fd1c5"/>
+    <circle cx="115" cy="-5" r="8" fill="#ffc857"/>
+  </g>
+
+  <g transform="translate(1120 520)">
+    <rect x="-90" y="-120" width="260" height="340" rx="12" fill="#fff" opacity="0.06"/>
+    <rect x="-90" y="-120" width="260" height="340" rx="12" fill="none" stroke="#eef3f0" stroke-width="6" opacity="0.35"/>
+    <rect x="-90" y="-120" width="260" height="64" rx="12" fill="#ff6b4a"/>
+    <path d="M-50-20h180M-50 20h180M-50 60h130M-50 100h150M-50 140h110" stroke="#eef3f0" stroke-width="8" stroke-linecap="round" opacity="0.35"/>
+  </g>
+</svg>

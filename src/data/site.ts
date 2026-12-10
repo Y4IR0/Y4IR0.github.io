@@ -1,9 +1,9 @@
 export const site = {
   name: 'Yairo Klarenbeek',
-  role: 'Game Engineer & Designer',
-  shortRole: 'Engineer first, designer second',
+  role: 'Gameplay Programmer',
+  shortRole: 'Gameplay programmer',
   description:
-    'Portfolio of Yairo Klarenbeek, a game engineer and designer studying Creative Media & Game Technologies at Saxion in Enschede. Gameplay systems, tools and the interfaces around them.',
+    'Portfolio of Yairo Klarenbeek, a gameplay programmer studying Creative Media & Game Technologies at Saxion in Enschede. Gameplay systems, shaders and technical experiments.',
   email: 'contact@yairo.dev',
   location: 'Enschede, Netherlands',
   study: 'Creative Media & Game Technologies',
@@ -12,7 +12,6 @@ export const site = {
   domain: 'yairo.dev',
   socials: [
     { label: 'GitHub', handle: '@Y4IR0', url: 'https://github.com/Y4IR0' },
-    { label: 'LinkedIn', handle: '/in/yairo-klarenbeek', url: 'https://www.linkedin.com/in/yairo-klarenbeek/' },
-    { label: 'itch.io', handle: 'yairo', url: 'https://yairo.itch.io/' },
+    { label: 'itch.io', handle: 'yair0', url: 'https://yair0.itch.io/' },
   ],
 } as const;

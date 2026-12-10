@@ -16,7 +16,7 @@ const { images, title = 'Project gallery' } = Astro.props;
       {images.map((image, i) => (
         <button
           type="button"
-          class="group relative overflow-hidden rounded-[24px] border border-line bg-surface"
+          class="group relative overflow-hidden rounded-xl border border-line bg-surface"
           data-lightbox
           data-src={image.src}
           data-alt={`${title} — image ${i + 1}`}
@@ -37,14 +37,14 @@ const { images, title = 'Project gallery' } = Astro.props;
 
 <dialog
   id="lightbox"
-  class="m-auto max-h-[92vh] w-[min(92vw,1100px)] overflow-hidden rounded-[24px] border border-line bg-surface p-0 text-fg backdrop:bg-fg/80"
+  class="m-auto max-h-[92vh] w-[min(92vw,1100px)] overflow-hidden rounded-xl border border-line bg-surface p-0 text-fg backdrop:bg-black/80"
 >
   <div class="flex items-center justify-between border-b border-line px-5 py-3">
     <span class="text-xs font-extrabold uppercase tracking-[0.14em] text-dim">Preview</span>
     <button
       type="button"
       id="lightbox-close"
-      class="rounded-full border border-line px-3 py-1 text-xs font-bold text-muted transition-colors hover:border-accent hover:text-accent"
+      class="rounded-md border border-line px-3 py-1 text-xs font-bold text-muted transition-colors hover:border-accent hover:text-accent"
     >
       Close
     </button>
