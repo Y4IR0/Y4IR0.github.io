@@ -1,19 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0b1114;
-  --color-surface: #111a1e;
-  --color-surface-2: #172428;
-  --color-line: #223036;
-  --color-line-strong: #3a5159;
-  --color-fg: #eef3f0;
-  --color-muted: #9fb1b4;
-  --color-dim: #8fa2a5;
+  --color-bg: #08080a;
+  --color-surface: #111113;
+  --color-surface-2: #18181b;
+  --color-line: #27272b;
+  --color-line-strong: #3b3b40;
+  --color-fg: #f3f0ec;
+  --color-muted: #a5a1a1;
+  --color-dim: #8f8b8c;
   --color-accent: #ff6b4a;
   --color-accent-soft: #3a1e18;
-  --color-sea: #4fd1c5;
+  --color-sea: #e6b3b0;
   --color-sun: #ffc857;
-  --color-deep: #070c0f;
+  --color-deep: #050506;
 
   --font-sans: "Nunito Sans Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
@@ -311,7 +311,7 @@
   position: relative;
   height: clamp(360px, 58vh, 660px);
   overflow: hidden;
-  background: #0d3b4a;
+  background: #08080a;
 }
 .hero-media video,
 .hero-media img {
@@ -323,8 +323,26 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(4, 9, 11, 0.55), rgba(4, 9, 11, 0) 45%);
+  background: linear-gradient(to top, rgba(8, 8, 10, 0.6), rgba(8, 8, 10, 0) 45%);
   pointer-events: none;
+}
+
+/* ---------- home intro ---------- */
+
+.home-intro {
+  border-top: 1px solid rgba(230, 179, 176, 0.18);
+  background:
+    linear-gradient(180deg, rgba(230, 179, 176, 0.1) 0%, rgba(8, 8, 10, 0) 32%),
+    radial-gradient(80% 130% at 8% 0%, rgba(235, 190, 195, 0.2), transparent 58%),
+    radial-gradient(70% 110% at 92% 0%, rgba(150, 178, 206, 0.16), transparent 62%),
+    #08080a;
+}
+.home-intro-copy {
+  color: #e9ded8;
+  font-size: clamp(1.0625rem, 1.45vw, 1.25rem);
+  font-weight: 400;
+  line-height: 1.75;
+  letter-spacing: -0.005em;
 }
 
 /* ---------- prose ---------- */
