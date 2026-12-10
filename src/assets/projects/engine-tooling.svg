@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-label="Node graph of connected tool modules">
+  <defs>
+    <pattern id="g1" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#191d20" stroke-width="1"/>
+    </pattern>
+    <pattern id="g2" width="400" height="400" patternUnits="userSpaceOnUse">
+      <path d="M400 0H0V400" fill="none" stroke="#262b2f" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1600" height="1000" fill="#0a0b0c"/>
+  <rect width="1600" height="1000" fill="url(#g1)"/>
+  <rect width="1600" height="1000" fill="url(#g2)"/>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#6f767d" letter-spacing="5">
+    <text x="64" y="86">P.04 / TOOL.GRAPH</text>
+    <text x="64" y="118" fill="#3b4247">EDITOR TOOLING — PROTOTYPE</text>
+  </g>
+
+  <!-- connections -->
+  <g stroke="#2e3438" fill="none">
+    <path d="M420 480H620"/>
+    <path d="M820 480H1020"/>
+    <path d="M700 380V250H900"/>
+    <path d="M700 580V710H900"/>
+    <path d="M700 480V380M700 480V580"/>
+    <path d="M1080 380V250H1250"/>
+    <path d="M1080 580V710H1250"/>
+  </g>
+  <g stroke="#ff5f2e" fill="none" stroke-width="2" stroke-dasharray="6 8">
+    <path d="M700 380V250H900"/>
+    <path d="M1080 580V710H1250"/>
+  </g>
+  <g fill="#ff5f2e">
+    <circle cx="420" cy="480" r="4"/>
+    <circle cx="1020" cy="480" r="4"/>
+  </g>
+
+  <!-- nodes -->
+  <g fill="#0f1112" stroke="#3b4247">
+    <rect x="340" y="440" width="160" height="80"/>
+    <rect x="620" y="340" width="160" height="80"/>
+    <rect x="620" y="440" width="160" height="80"/>
+    <rect x="620" y="540" width="160" height="80"/>
+    <rect x="820" y="440" width="160" height="80"/>
+    <rect x="900" y="210" width="150" height="80"/>
+    <rect x="900" y="670" width="150" height="80"/>
+    <rect x="1180" y="330" width="150" height="80"/>
+    <rect x="1180" y="550" width="150" height="80"/>
+  </g>
+  <g fill="#0f1112" stroke="#ff5f2e">
+    <rect x="620" y="340" width="160" height="80"/>
+    <rect x="1180" y="550" width="150" height="80"/>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" fill="#e9e6de" letter-spacing="2">
+    <text x="358" y="486">ASSET.DB</text>
+    <text x="638" y="386">VALIDATOR</text>
+    <text x="638" y="486">IMPORTER</text>
+    <text x="638" y="586">PREFABS</text>
+    <text x="838" y="486">REGISTRY</text>
+    <text x="918" y="256">SCHEMA</text>
+    <text x="918" y="716">EXPORT</text>
+    <text x="1198" y="376">BUILD</text>
+    <text x="1198" y="596">REPORT</text>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" fill="#6f767d" letter-spacing="2">
+    <text x="358" y="508">NODE 01</text>
+    <text x="838" y="508">NODE 04</text>
+  </g>
+
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" fill="#6f767d" letter-spacing="3">
+    <text x="64" y="948" fill="#3b4247">YAIRO / 2026</text>
+    <text x="1400" y="948" fill="#3b4247">FIG. 04</text>
+  </g>
+</svg>

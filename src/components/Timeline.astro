@@ -1,0 +1,47 @@
+---
+import { typeLabels, type Milestone } from '../data/timeline';
+
+interface Props {
+  items: Milestone[];
+}
+
+const { items } = Astro.props;
+
+const format = (iso: string) => {
+  const date = new Date(iso);
+  return {
+    year: date.getFullYear().toString(),
+    month: date.toLocaleDateString('en-GB', { month: 'short' }),
+    iso,
+  };
+};
+---
+
+<ol class="rail space-y-0">
+  {
+    items.map((item, i) => {
+      const { year, month, iso } = format(item.date);
+      return (
+        <li class:list={['relative py-7 pl-9 md:pl-[7.25rem]', i !== items.length - 1 && 'border-b border-line/60']}>
+          <span class="rail-node" data-type={item.type} aria-hidden="true" />
+
+          <div class="mb-2 flex items-baseline gap-3 md:absolute md:left-0 md:top-[1.9rem] md:mb-0 md:block md:w-[5.75rem]">
+            <time datetime={iso} class="font-mono text-sm tracking-[0.02em] text-paper">
+              {year}
+            </time>
+            <span class="mono-label md:mt-1 md:block md:text-[10px]">{month}</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <h3 class="text-lg font-medium tracking-[-0.01em] md:text-xl">{item.title}</h3>
+            <span class="chip">{typeLabels[item.type]}</span>
+          </div>
+
+          <p class="mt-2 max-w-2xl text-sm leading-relaxed text-muted">{item.body}</p>
+
+          {item.meta && <p class="mono-label mt-3 text-[10px]">{item.meta}</p>}
+        </li>
+      );
+    })
+  }
+</ol>

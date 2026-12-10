@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const { title, summary, date, tags, status } = project.data;
+const year = date.getFullYear();
+const isActive = /progress|prototype|ongoing/i.test(status);
+---
+
+<article class="h-full">
+  <a href={`/projects/${project.id}/`} class="card group flex h-full flex-col">
+    <div class="card-bar">
+      <span>P.{String(index + 1).padStart(2, '0')}</span>
+      <span class="flex items-center gap-2">
+        {isActive && <span class="inline-block h-1 w-1 rounded-full bg-signal" aria-hidden="true"></span>}
+        {status}
+      </span>
+      <span>{year}</span>
+    </div>
+
+    <div class="card-cover">
+      <Image src={project.data.cover} alt={`${title} cover`} loading="lazy" decoding="async" />
+    </div>
+
+    <div class="flex flex-1 flex-col gap-4 p-5 md:p-6">
+      <div class="flex items-start justify-between gap-4">
+        <h3 class="text-xl font-semibold tracking-[-0.025em] md:text-2xl">{title}</h3>
+        <span
+          class="mt-1 shrink-0 font-mono text-xs text-line-strong transition-colors group-hover:text-signal"
+          aria-hidden="true">↗</span
+        >
+      </div>
+      <p class="text-sm leading-relaxed text-muted">{summary}</p>
+      <div class="mt-auto flex flex-wrap gap-1.5 pt-2">
+        {tags.map((tag) => <span class="chip">{tag}</span>)}
+      </div>
+    </div>
+  </a>
+</article>

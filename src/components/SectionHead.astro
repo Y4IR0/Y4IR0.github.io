@@ -1,0 +1,28 @@
+---
+interface Props {
+  index: string;
+  title: string;
+  note?: string;
+  href?: string;
+  linkLabel?: string;
+}
+
+const { index, title, note, href, linkLabel = 'View all' } = Astro.props;
+---
+
+<div class="mb-10 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-4">
+  <div class="flex items-baseline gap-4">
+    <span class="font-mono text-[11px] tracking-[0.16em] text-signal">{index}</span>
+    <h2 class="text-2xl font-semibold tracking-[-0.025em] md:text-3xl">{title}</h2>
+  </div>
+  {
+    href ? (
+      <a class="link-arrow" href={href}>
+        {linkLabel}
+        <span aria-hidden="true">→</span>
+      </a>
+    ) : (
+      note && <span class="mono-label">{note}</span>
+    )
+  }
+</div>

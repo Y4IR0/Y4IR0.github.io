@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yairo.dev/sitemap-index.xml

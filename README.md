@@ -1,53 +1,134 @@
-# WhatATheme
-**WhatATheme** is a customizable Jekyll Portfolio theme which supports blogging. You can use this theme in order to create an elegant, fully responsive portfolio.
+# yairo.dev
 
-#### You can checkout the [**Demo Here**](https://thedevslot.github.io/WhatATheme/) :boom:
+Portfolio of Yairo Klarenbeek — game engineer and designer. Built with Astro, deployed to GitHub
+Pages, served at `https://yairo.dev`.
 
-![WhatATheme](assets/images/meta.jpg)
+## Commands
 
-# Features :sparkles:
-* Free and Easy setup
-* No Coding Required
-* Compatible with [Github Pages](https://pages.github.com/)
-* Responsive and Blogging Ready
-* HTML Compressor using [Jekyll Compress HTML](https://jch.penibelst.de/)
-* Minified CSS using SaSS
-* CMS Admin Support using [Jekyll Admin](https://jekyll.github.io/jekyll-admin/)
-* Supports Latest [Jekyll 4.x](https://jekyllrb.com/) and [Bundler](https://bundler.io/)
-* Stylesheet built using SaSS
-* Comments using Disqus
-* Analytics using Google Analytics
-* Instant Search using [Simple Jekyll Search](https://github.com/christian-fei/Simple-Jekyll-Search/)
+```bash
+npm install        # or: npm.cmd install (PowerShell execution policy)
+npm run dev        # local dev server at http://localhost:4321
+npm run build      # static build to dist/
+npm run preview    # preview the production build
+npm run check      # Astro + TypeScript checks
+```
 
-# Installation :books:
-### System Requirements
-* [Ruby](https://www.ruby-lang.org/en/)
-* [Jekyll](https://jekyllrb.com/)
-> You can read **What is Jekyll** [**here**](https://thedevslot.github.io/WhatATheme/blog/what-is-jekyll-how-to-use-it)
-### Up and Running
-* Fork the [Repository](https://github.com/thedevslot/WhatATheme/)
-* Clone or download the repository into directory of your choice: `git clone https://github.com/thedevslot/WhatATheme.git`
-* Inside the directory run `bundle install`
-* Host WhatATheme locally by running `bundle exec jekyll s`
+> On Windows PowerShell, `npm` scripts may be blocked. Either run `npm.cmd ...` or once:
+> `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`
 
-> You can read **How to Install and use WhatATheme?** [**here**](https://thedevslot.github.io/WhatATheme/blog/how-to-install-whatatheme)
+## Structure
 
-[<img src="https://i.imgur.com/TVI946Z.png" width="250" />](https://youtu.be/VfPa2c9kwhQ)
+```
+src/
+├─ content/
+│  ├─ projects/*.md      one file → one card + one project page
+│  └─ feed/*.md          one file → one feed row + one entry page + RSS item
+├─ data/
+│  ├─ site.ts            name, email, socials, location
+│  └─ timeline.ts        timeline milestones (typed array)
+├─ assets/projects/      project cover/gallery images
+├─ components/           Nav, Footer, ProjectCard, FeedRow, Timeline, Gallery, Seo
+├─ layouts/BaseLayout.astro
+├─ pages/                routes
+└─ styles/global.css     design tokens + base styles
+public/                  CNAME, favicon, og.png, robots.txt
+```
 
+## Adding a project
+
+Create `src/content/projects/my-project.md`:
+
+```yaml
 ---
-
-### Content Credits :green_heart:
-* [Hero Image](https://images.pexels.com/photos/220444/pexels-photo-220444.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940) used as a background image in the very first section of Homepage.
-* [Author Image](https://cdn.pixabay.com/photo/2015/10/05/22/37/blank-profile-picture-973460_960_720.png) used in the Author Section.
-* [Font Awesome](https://fontawesome.com/)
-* [Poppins Font](https://fonts.google.com/specimen/Poppins)
-* [Memphis Pattern](https://www.freepik.com/free-vector/memphis-pattern-background_4034913.htm#page=1&query=memphis%20pattern&position=23) used for some Social Media Images and the Favicon.
-
+title: My Project
+summary: One sentence for the card.
+date: 2026-02-01
+featured: true
+role: Gameplay programmer
+team: 4 people
+duration: 6 weeks
+status: In progress
+tools: [Unity, C#]
+tags: [Engineering, Game]
+cover: ../../assets/projects/my-project/cover.png
+gallery:
+  - ../../assets/projects/my-project/01.png
+links:
+  - label: itch.io
+    url: https://example.itch.io/my-project
 ---
+Markdown body.
+```
 
-### Credits :bulb:
-* [Sneha Omer](http://sassyecoder.github.io/)
-* [Harsh Trivedi](http://harsh98trivedi.github.io/)
+Cards, project pages, the sitemap and the RSS feed update automatically. `featured: true` puts a
+project first on the home page and the projects index. Unknown fields fail the build, so typos are
+caught early.
 
-### License
-The contents of this repository are licensed under the [**GNU General Public License v2.0**](https://github.com/thedevslot/WhatATheme/blob/master/LICENSE)
+## Adding a feed entry
+
+Create `src/content/feed/2026-02-01-my-entry.md`:
+
+```yaml
+---
+title: My entry
+date: 2026-02-01
+summary: Preview text used on cards and in RSS.
+tags: [Devlog]
+project: my-project   # optional, links to a project slug
+draft: false          # true hides it from the site and RSS
+---
+Body.
+```
+
+## Editing the timeline
+
+Edit `src/data/timeline.ts`. Each item:
+
+```ts
+{
+  date: '2026-02-01',
+  title: 'Something happened',
+  type: 'education' | 'project' | 'career' | 'milestone',
+  body: 'One or two sentences.',
+  meta: 'Optional mono label',
+}
+```
+
+## Design tokens
+
+All colors and fonts live at the top of `src/styles/global.css` in the `@theme` block. Changing the
+accent is a one-line edit (`--color-signal`). Components use those tokens plus utility classes, so a
+redesign does not require touching content or routes.
+
+## Deploy
+
+Pushing to `master` triggers `.github/workflows/deploy.yml` (Astro build → GitHub Pages).
+
+One-time repository setup:
+
+1. GitHub → repository → **Settings → Pages**.
+2. **Source: GitHub Actions**.
+3. **Custom domain: `yairo.dev`** → Save.
+4. Wait for the DNS check, then enable **Enforce HTTPS**.
+
+`public/CNAME` already contains `yairo.dev`, and `astro.config.mjs` sets `site` to
+`https://yairo.dev`.
+
+## DNS (Namecheap)
+
+The domain is registered through Namecheap and currently points to Netlify. In
+**Domain List → Manage → Advanced DNS**, replace the Netlify records with:
+
+| Type  | Host | Value                    |
+| ----- | ---- | ------------------------ |
+| A     | @    | 185.199.108.153          |
+| A     | @    | 185.199.109.153          |
+| A     | @    | 185.199.110.153          |
+| A     | @    | 185.199.111.153          |
+| AAAA  | @    | 2606:50c0:8000:153::153  |
+| AAAA  | @    | 2606:50c0:8000:154::153  |
+| AAAA  | @    | 2606:50c0:8000:155::153  |
+| AAAA  | @    | 2606:50c0:8000:156::153  |
+| CNAME | www  | y4ir0.github.io          |
+
+Leave the MX (email) records alone. Propagation can take from minutes up to a few hours.

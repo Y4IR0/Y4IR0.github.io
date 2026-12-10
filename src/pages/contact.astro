@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Get in touch with Yairo Klarenbeek about internships, freelance work or game projects."
+>
+  <section class="border-b border-line">
+    <div class="wrap py-14 md:py-20">
+      <p class="eyebrow">Contact / 05</p>
+      <h1 class="display mt-5 text-[clamp(2.75rem,7vw,5.75rem)]">
+        Say something<br /><span class="outline-text">useful.</span>
+      </h1>
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-muted">
+        Internships, freelance work, a project that needs a systems person, or a question about
+        something I wrote. Email is the fastest route.
+      </p>
+
+      <a
+        href={`mailto:${site.email}`}
+        class="group mt-10 inline-flex flex-wrap items-baseline gap-x-4 gap-y-1 border-b border-line-strong pb-3 text-2xl font-medium tracking-[-0.02em] transition-colors hover:border-signal hover:text-signal sm:text-4xl"
+      >
+        {site.email}
+        <span class="font-mono text-sm text-line-strong transition-colors group-hover:text-signal" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap grid gap-12 py-12 md:grid-cols-12 md:py-16">
+    <div class="md:col-span-7">
+      <p class="mono-label mb-4">Elsewhere</p>
+      <div class="divide-y divide-line border-y border-line">
+        {
+          site.socials.map((social) => (
+            <a
+              href={social.url}
+              target="_blank"
+              rel="me noopener noreferrer"
+              class="group flex items-center justify-between gap-6 py-5 transition-colors hover:bg-surface"
+            >
+              <div>
+                <p class="text-lg font-medium transition-colors group-hover:text-signal">{social.label}</p>
+                <p class="mt-0.5 font-mono text-[11px] tracking-[0.08em] text-muted">{social.handle}</p>
+              </div>
+              <span
+                class="font-mono text-sm text-line-strong transition-all group-hover:translate-x-1 group-hover:text-signal"
+                aria-hidden="true">↗</span
+              >
+            </a>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 border border-line bg-surface p-6">
+        <p class="mono-label mb-3">What to include</p>
+        <p class="text-sm leading-relaxed text-muted">
+          A sentence about what you're making, what you need, and roughly when. If it's a role, the
+          scope and the team help more than a job title.
+        </p>
+      </div>
+    </div>
+
+    <aside class="md:col-span-4 md:col-start-9">
+      <p class="mono-label mb-4">Details</p>
+      <dl class="divide-y divide-line border-y border-line text-sm">
+        <div class="py-4">
+          <dt class="mono-label mb-1.5">Location</dt>
+          <dd>{site.location}</dd>
+        </div>
+        <div class="py-4">
+          <dt class="mono-label mb-1.5">Timezone</dt>
+          <dd>Central European Time (UTC+1 / +2)</dd>
+        </div>
+        <div class="py-4">
+          <dt class="mono-label mb-1.5">Availability</dt>
+          <dd class="flex items-start gap-2">
+            <span class="status-dot mt-1.5" aria-hidden="true"></span>
+            <span>{site.availability}</span>
+          </dd>
+        </div>
+        <div class="py-4">
+          <dt class="mono-label mb-1.5">Languages</dt>
+          <dd>Dutch, English</dd>
+        </div>
+      </dl>
+
+      <p class="mt-6 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-dim">
+        Usually replies within two working days.
+      </p>
+    </aside>
+  </section>
+</BaseLayout>

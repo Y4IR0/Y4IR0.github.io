@@ -1,0 +1,186 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const skills = [
+  {
+    label: 'Engineering',
+    items: [
+      'Gameplay systems and mechanics',
+      'Prototyping and rapid iteration',
+      'Tools, editors and pipelines',
+      'UI implementation and interaction',
+      'Performance and debugging',
+    ],
+  },
+  {
+    label: 'Design',
+    items: [
+      'Systems and economy design',
+      'Level flow and player guidance',
+      'Interface and information design',
+      'Playtesting and iteration',
+      'Technical documentation',
+    ],
+  },
+  {
+    label: 'Languages & tools',
+    items: ['C# / Unity', 'Lua / Luau', 'C++', 'TypeScript', 'Git', 'Blender / Figma'],
+  },
+];
+
+const education = [
+  {
+    period: '2024 — present',
+    title: 'Creative Media & Game Technologies',
+    place: 'Saxion University of Applied Sciences, Enschede',
+    note: 'Programming, prototyping, team production.',
+  },
+  {
+    period: 'Until 2023',
+    title: 'Secondary education',
+    place: 'Netherlands',
+    note: 'Where the Roblox projects got out of hand, in a good way.',
+  },
+];
+---
+
+<BaseLayout
+  title="About"
+  description="Game engineer and designer, studying Creative Media & Game Technologies at Saxion. Engineering-led, design-aware."
+>
+  <section class="border-b border-line">
+    <div class="wrap py-14 md:py-20">
+      <p class="eyebrow">Profile / 01</p>
+      <div class="mt-5 grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-8">
+          <h1 class="display text-[clamp(2.75rem,7vw,5.75rem)]">
+            Engineer first,<br /><span class="outline-text">designer second.</span>
+          </h1>
+        </div>
+        <p class="max-w-sm text-sm leading-relaxed text-muted lg:col-span-4 lg:pb-3">
+          {site.name} — game engineer and designer based in {site.location}. Currently studying at
+          Saxion.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap grid gap-12 py-12 md:grid-cols-12 md:py-16">
+    <div class="md:col-span-4">
+      <div class="sticky top-24">
+        <div class="relative aspect-[4/5] overflow-hidden border border-line bg-surface">
+          <div class="grid-lines absolute inset-0 opacity-60" aria-hidden="true"></div>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span class="display text-[7rem] leading-none text-line-strong" aria-hidden="true">YK</span>
+            <span class="mono-label mt-4 text-[9px]">Portrait pending</span>
+          </div>
+          <span class="absolute bottom-3 left-3 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+            Fig. 01 — Operator
+          </span>
+        </div>
+
+        <dl class="mt-6 divide-y divide-line border-y border-line text-sm">
+          <div class="flex items-baseline justify-between gap-4 py-3">
+            <dt class="mono-label">Based</dt>
+            <dd class="text-right">{site.location}</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4 py-3">
+            <dt class="mono-label">Study</dt>
+            <dd class="text-right">{site.study}</dd>
+          </div>
+          <div class="flex items-baseline justify-between gap-4 py-3">
+            <dt class="mono-label">Status</dt>
+            <dd class="flex items-center gap-2 text-right">
+              <span class="status-dot" aria-hidden="true"></span> Available
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="md:col-span-7 md:col-start-6">
+      <div class="prose">
+        <p class="text-xl leading-snug text-paper">
+          I build games from the systems up, then care too much about how they read on screen.
+        </p>
+
+        <p>
+          I started in Roblox Studio, writing Lua because I wanted a mechanic to work and there was
+          nobody else to write it. That has not really changed. I still start with the thing that is
+          broken or missing, prototype it until it is playable, and only then make it presentable.
+        </p>
+
+        <p>
+          At Saxion I learned that a good system on its own is not enough. It has to survive a team, a
+          deadline and a player who does not read the tutorial. Most of what I know about scope and
+          communication comes from team projects and game jams, not from lectures.
+        </p>
+
+        <h2>How I work</h2>
+
+        <p>
+          I prefer small, testable steps over large speculative systems. I document decisions so the
+          next person — often future me — can see why something is the way it is. I ask for playtests
+          early, because feedback is cheaper than assumptions.
+        </p>
+
+        <ul>
+          <li>Prototype the risky part first, not the pretty part.</li>
+          <li>Make the interface explain the system without a manual.</li>
+          <li>Write down the trade-offs, not just the outcome.</li>
+          <li>Ship something small and finished over something large and almost done.</li>
+        </ul>
+
+        <h2>What I want to get better at</h2>
+
+        <p>
+          Production-scale engineering: architecture that survives content growth, tooling that other
+          designers actually enjoy using, and the kind of performance work that only shows up when a
+          project gets big.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-8 border-t border-line pt-10 sm:grid-cols-3">
+        {
+          skills.map((group) => (
+            <div>
+              <p class="mono-label mb-4">{group.label}</p>
+              <ul class="space-y-2.5 text-sm text-muted">
+                {group.items.map((item) => (
+                  <li class="flex gap-3">
+                    <span class="mt-2 h-px w-3 shrink-0 bg-line-strong" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-14">
+        <p class="mono-label mb-4">Education</p>
+        <div class="divide-y divide-line border-y border-line">
+          {
+            education.map((entry) => (
+              <div class="grid gap-2 py-5 sm:grid-cols-[9rem_1fr] sm:gap-6">
+                <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-muted">{entry.period}</p>
+                <div>
+                  <p class="font-medium">{entry.title}</p>
+                  <p class="mt-1 text-sm text-muted">{entry.place}</p>
+                  <p class="mt-1 text-xs text-dim">{entry.note}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="mt-12 flex flex-wrap gap-3">
+        <a href="/projects/" class="btn">See the work <span aria-hidden="true">→</span></a>
+        <a href="/contact/" class="btn btn--signal">Contact <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

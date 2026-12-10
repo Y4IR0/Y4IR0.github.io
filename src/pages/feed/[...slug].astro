@@ -1,0 +1,125 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('feed');
+  return posts
+    .filter((post) => !post.data.draft)
+    .map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: CollectionEntry<'feed'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, date, summary, tags, project } = post.data;
+
+const words = (post.body ?? '').trim().split(/\s+/).filter(Boolean).length;
+const readingTime = Math.max(1, Math.round(words / 200));
+
+const all = (await getCollection('feed'))
+  .filter((entry) => !entry.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+const index = all.findIndex((entry) => entry.id === post.id);
+const older = all[index + 1];
+
+const projects = project ? await getCollection('projects') : [];
+const linkedProject = projects.find((entry) => entry.id === project);
+
+const dateLabel = date.toLocaleDateString('en-GB', {
+  day: '2-digit',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<BaseLayout
+  title={title}
+  description={summary}
+  type="article"
+  jsonLd={{
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description: summary,
+    datePublished: date.toISOString(),
+    author: { '@type': 'Person', name: 'Yairo Klarenbeek' },
+  }}
+>
+  <article>
+    <header class="border-b border-line">
+      <div class="wrap py-12 md:py-16">
+        <nav class="mono-label flex flex-wrap items-center gap-2" aria-label="Breadcrumb">
+          <a href="/feed/" class="transition-colors hover:text-paper">Feed</a>
+          <span class="text-line-strong" aria-hidden="true">/</span>
+          <span class="text-paper">{date.getFullYear()}</span>
+        </nav>
+
+        <div class="mt-8 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-3">
+            <time datetime={date.toISOString()} class="eyebrow text-signal">{dateLabel}</time>
+            <span class="h-px w-8 bg-line-strong" aria-hidden="true"></span>
+            <span class="mono-label">{readingTime} min read</span>
+          </div>
+
+          <h1 class="display mt-5 text-[clamp(2.25rem,5.5vw,4.5rem)]">{title}</h1>
+          <p class="mt-5 text-lg leading-relaxed text-muted">{summary}</p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-2">
+            {tags.map((tag) => <span class="chip">{tag}</span>)}
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap grid gap-12 py-12 md:grid-cols-12 md:py-16">
+      <aside class="md:col-span-3">
+        <div class="sticky top-24 space-y-6">
+          {
+            linkedProject && (
+              <div class="border border-line bg-surface">
+                <div class="card-bar">
+                  <span>Linked project</span>
+                  <span>↗</span>
+                </div>
+                <a href={`/projects/${linkedProject.id}/`} class="group block p-4">
+                  <p class="text-sm font-medium transition-colors group-hover:text-signal">
+                    {linkedProject.data.title}
+                  </p>
+                  <p class="mt-1 text-xs leading-relaxed text-muted">{linkedProject.data.summary}</p>
+                </a>
+              </div>
+            )
+          }
+          <div>
+            <p class="mono-label mb-2">Entry</p>
+            <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-dim">
+              F.{String(index + 1).padStart(2, '0')} / {String(all.length).padStart(2, '0')}
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <div class="md:col-span-8 md:col-start-5">
+        <div class="prose">
+          <Content />
+        </div>
+
+        <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+          <a href="/feed/" class="link-arrow">← All entries</a>
+          {
+            older && (
+              <a href={`/feed/${older.id}/`} class="text-right">
+                <span class="mono-label block">Older</span>
+                <span class="text-sm text-muted transition-colors hover:text-paper">{older.data.title}</span>
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
