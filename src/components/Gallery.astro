@@ -19,12 +19,12 @@ const { images, title = 'Project gallery' } = Astro.props;
           class="group relative overflow-hidden rounded-xl border border-line bg-surface"
           data-lightbox
           data-src={image.src}
-          data-alt={`${title} — image ${i + 1}`}
+          data-alt={`${title}, image ${i + 1}`}
           aria-label={`Open image ${i + 1} of ${images.length}`}
         >
           <Image
             src={image}
-            alt={`${title} — image ${i + 1}`}
+            alt={`${title}, image ${i + 1}`}
             class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
             loading="lazy"
             decoding="async"

@@ -9,7 +9,7 @@ export async function GET(context: APIContext) {
     .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 
   return rss({
-    title: `${site.name} — Feed`,
+    title: `${site.name} | Feed`,
     description: site.description,
     site: context.site ?? 'https://yairo.dev',
     items: posts.map((post) => ({

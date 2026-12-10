@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import OceanHero from '../components/OceanHero.astro';
-import ProjectExplorer from '../components/ProjectExplorer.astro';
+import ProjectGrid from '../components/ProjectGrid.astro';
 import FeedRow from '../components/FeedRow.astro';
 import SectionHead from '../components/SectionHead.astro';
 import TimelineCompact from '../components/TimelineCompact.astro';
@@ -29,11 +29,11 @@ const milestones = timeline.slice(-4);
     <div class="wrap">
       <SectionHead
         title="Projects"
-        note="Games, shaders and experiments. Pick a tag to narrow it down, or flip the sort order."
+        note="Games, shaders and experiments."
         href="/projects/"
         linkLabel="All projects"
       />
-      <ProjectExplorer projects={projects} />
+      <ProjectGrid projects={projects} />
     </div>
   </section>
 

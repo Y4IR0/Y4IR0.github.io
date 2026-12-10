@@ -1,6 +1,6 @@
 ---
 title: Get Me Out
-summary: A mobile puzzle game built by six students — with multiplayer added because it seemed fun.
+summary: A mobile puzzle game built by six students, with multiplayer added because it seemed fun.
 date: 2025-05-01
 featured: false
 role: Gameplay programmer
@@ -9,7 +9,10 @@ duration: Multi-week project
 status: Released
 tools: [Unity 6, Trello, Google Docs]
 tags: [Programming, Design, Study]
-cover: ../../assets/projects/get-me-out.svg
+cover: ../../assets/projects/get-me-out/cover.png
+gallery:
+  - ../../assets/projects/get-me-out/01.png
+  - ../../assets/projects/get-me-out/02.png
 links:
   - label: Play on itch.io
     url: https://aaisuchi.itch.io/get-me-out

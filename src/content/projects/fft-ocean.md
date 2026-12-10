@@ -9,7 +9,7 @@ duration: Ongoing
 status: In progress
 tools: [Unity, C#, HLSL]
 tags: [Programming, Shaders, Technical]
-cover: ../../assets/projects/fft-ocean.svg
+cover: ../../assets/projects/fft-ocean/cover.jpg
 links: []
 ---
 

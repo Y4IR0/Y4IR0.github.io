@@ -303,6 +303,14 @@
   transform: scale(1.035);
 }
 
+.project-theme {
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+.project-theme .btn--accent {
+  color: #0b1114;
+}
+
 .tag-row {
   display: flex;
   flex-wrap: wrap;

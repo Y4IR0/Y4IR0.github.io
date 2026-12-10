@@ -5,11 +5,11 @@ date: 2024-11-01
 featured: false
 role: Gameplay programmer
 team: 6 students
-duration: First multi-week project
+duration: Multi-week project
 status: Released
 tools: [Unity 2022 LTS, Trello, Google Docs]
 tags: [Programming, Design, Study]
-cover: ../../assets/projects/star-cooking.svg
+cover: ../../assets/projects/star-cooking/cover.png
 links:
   - label: Play on itch.io
     url: https://aaisuchi.itch.io/starcooking

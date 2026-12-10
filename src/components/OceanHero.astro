@@ -7,7 +7,7 @@ interface Props {
   mediaType?: 'video' | 'image';
 }
 
-const { videoSrc = '/media/ocean.mp4', poster = '/media/ocean-poster.svg', mediaType = 'video' } =
+const { videoSrc = '/media/ocean.mp4', poster = '/media/ocean.jpg', mediaType = 'video' } =
   Astro.props;
 
 const hasVideo =
@@ -41,7 +41,7 @@ const imageSrc = mediaType === 'image' ? videoSrc : poster;
 
   <div class="wrap py-12 md:py-16">
     <div class="max-w-4xl">
-      <h1 class="sr-only">Yairo Klarenbeek — game programmer and designer</h1>
+      <h1 class="sr-only">Yairo Klarenbeek, game programmer and designer</h1>
       <p class="reveal text-xl leading-relaxed text-fg md:text-2xl">
         Hi! I'm Yairo, a game programmer and designer with a passion for making games that started
         when I was 10. I'm currently studying Creative Media and Game Technologies at Saxion

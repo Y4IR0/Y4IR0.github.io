@@ -1,7 +1,7 @@
 # yairo.dev
 
-Portfolio of Yairo Klarenbeek — game programmer and designer. Built with Astro, deployed to GitHub Pages,
-served at `https://yairo.dev`.
+Portfolio of Yairo Klarenbeek, game programmer and designer. Built with Astro, deployed to GitHub
+Pages, served at `https://yairo.dev`.
 
 ## Commands
 
@@ -18,14 +18,13 @@ npm run check      # Astro + TypeScript checks
 
 ## The ocean hero
 
-The top of the home page is a full-width media slot with a generated dark-ocean poster fallback.
+The top of the home page is a full-width media slot.
 
-- **Video:** drop a muted, looping clip at `public/media/ocean.mp4` (H.264 MP4, 8–15 seconds,
-  ideally under ~15 MB). It activates automatically on the next build — no code change.
+- **Image:** `public/media/ocean.jpg` is used when no video exists.
+- **Video:** drop a muted, looping clip at `public/media/ocean.mp4` (H.264 MP4, 8 to 15 seconds,
+  ideally under 15 MB). It activates automatically on the next build. The image is used as its poster.
 - **GIF:** put the file in `public/media/` and change the hero in `src/pages/index.astro` to:
   `<OceanHero videoSrc="/media/ocean.gif" mediaType="image" />`
-- **Fallback:** `public/media/ocean-poster.svg` is shown whenever no video exists. Replace it with a
-  still frame if you want a specific first image.
 - `prefers-reduced-motion` pauses the video.
 - Component: `src/components/OceanHero.astro`.
 
@@ -39,30 +38,29 @@ src/
 ├─ data/
 │  ├─ site.ts            name, email, socials, location
 │  ├─ tags.ts            colour map for tags
+│  ├─ projectThemes.ts   itch.io colour themes per project
 │  └─ timeline.ts        timeline milestones (typed array)
-├─ assets/projects/      project cover/gallery images
-├─ components/           Nav, Footer, OceanHero, ProjectExplorer, ProjectCard,
+├─ assets/projects/      project covers and gallery images
+├─ components/           Nav, Footer, OceanHero, ProjectGrid, ProjectCard,
 │                        FeedRow, TimelineTree, TimelineCompact, Gallery, Seo, Tag
 ├─ layouts/BaseLayout.astro
-├─ pages/                routes (including /resume/ with print-to-PDF layout)
+├─ pages/                routes, including /resume/
 └─ styles/global.css     design tokens + component styles
 public/
-├─ media/                hero video + poster
+├─ media/                ocean image and optional video
+├─ Yairo_Klarenbeek_CV.pdf
 ├─ CNAME                 yairo.dev
 └─ og.png, favicon.svg, robots.txt
 ```
 
-## Projects and filtering
+## Projects
 
-The projects section on the home page and `/projects/` share `ProjectExplorer.astro`:
+The home page and `/projects/` share `ProjectGrid.astro`, which renders every project card from
+Markdown. There is no tag filter or sorting control.
 
-- tag chips narrow the list (multiple tags = must match all selected tags)
-- **Newest / Oldest** reorders the cards
-- the result count and empty state update live
-- everything is client-side, so the page stays static
-
-Cards are generated from Markdown — picture, title, description, tags. No manual card list.
-Use the `Programming` and `Design` tags to separate engineering work from design work.
+Cards show the project image, title, summary and coloured tags. Project pages can use the colours of
+their itch.io page through `src/data/projectThemes.ts`. The detail card shows Role, Team, Duration and
+Date.
 
 ## Adding a project
 
@@ -77,7 +75,6 @@ featured: true
 role: Gameplay programmer
 team: 4 people
 duration: 6 weeks
-status: In progress
 tools: [Unity, C#]
 tags: [Programming, Design, Study]
 cover: ../../assets/projects/my-project/cover.png
@@ -90,8 +87,8 @@ links:
 Markdown body.
 ```
 
-Only the month is shown on the site, but `date` still needs a full ISO value for sorting (set the
-day to `01`). Cards, project pages, the sitemap and the feed update automatically.
+Only the month is shown on the site, but `date` still needs a full ISO value for sorting. Set the day
+to `01`. Covers, galleries, project pages, the sitemap and the feed update automatically.
 
 ## Adding a feed entry
 
@@ -109,7 +106,7 @@ draft: false          # true hides it from the site and RSS
 Body.
 ```
 
-Dates are displayed as month + year only. Keep the filename and `date` on the same month.
+Dates are displayed as month and year only. Keep the filename and `date` in the same month.
 
 ## Editing the timeline
 
@@ -125,25 +122,27 @@ Edit `src/data/timeline.ts`:
 }
 ```
 
-The timeline page is an illustrated SVG tree on a light sky background, with cards alternating left and right along the trunk. The home page uses a compact version.
+The timeline page is an illustrated SVG tree on a light sky background. Newest entries are at the
+canopy and the oldest are at the roots. The home page uses a compact neutral version.
 
+## Resume
+
+`/resume/` embeds `public/Yairo_Klarenbeek_CV.pdf` and offers a download button. Replace that file to
+update the resume.
 
 ## Design tokens
 
-All colors, fonts and radii live at the top of `src/styles/global.css` in the `@theme` block:
+All colours, fonts and radii live at the top of `src/styles/global.css` in the `@theme` block:
 
 ```css
---color-bg: #0b1114;      /* near-black teal */
+--color-bg: #0b1114;
 --color-surface: #111a1e;
 --color-fg: #eef3f0;
---color-accent: #ff6b4a;  /* coral */
+--color-accent: #ff6b4a;
 --color-sea: #4fd1c5;
 --color-sun: #ffc857;
 --radius-card: 12px;
 ```
-
-The design uses small radii on purpose; change `--radius-card` and the `.btn`/`.chip` radii if you
-want a different feel.
 
 ## Deploy
 

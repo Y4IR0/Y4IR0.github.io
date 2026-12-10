@@ -9,7 +9,7 @@ duration: Multi-week project
 status: Released
 tools: [Unity 6, Trello, Whimsical]
 tags: [Programming, Design, Study]
-cover: ../../assets/projects/fish-trash.svg
+cover: ../../assets/projects/fish-trash/cover.png
 links:
   - label: Play on itch.io
     url: https://file-missing.itch.io/fish-trash
@@ -25,8 +25,8 @@ plan and produce the project.
 
 I worked on many smaller parts of the project, but the two pieces I'm most proud of are:
 
-- **The encyclopedia** — built on scriptable objects, with a lot of attention to polish.
-- **The entire shop** — also data-driven with scriptable objects, with categories, different
+- **The encyclopedia**: built on scriptable objects, with a lot of attention to polish.
+- **The entire shop**: also data-driven with scriptable objects, with categories, different
   wireframe layouts and a finished feel.
 
 ## What I learned
