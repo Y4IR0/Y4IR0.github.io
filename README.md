@@ -38,10 +38,11 @@ src/
 │  └─ feed/*.md          one file → one feed row + one entry page + RSS item
 ├─ data/
 │  ├─ site.ts            name, email, socials, location
+│  ├─ tags.ts            colour map for tags
 │  └─ timeline.ts        timeline milestones (typed array)
 ├─ assets/projects/      project cover/gallery images
 ├─ components/           Nav, Footer, OceanHero, ProjectExplorer, ProjectCard,
-│                        FeedRow, Timeline, Gallery, Seo
+│                        FeedRow, TimelineTree, TimelineCompact, Gallery, Seo, Tag
 ├─ layouts/BaseLayout.astro
 ├─ pages/                routes (including /resume/ with print-to-PDF layout)
 └─ styles/global.css     design tokens + component styles
@@ -124,8 +125,8 @@ Edit `src/data/timeline.ts`:
 }
 ```
 
-The timeline is a centered tree on desktop: cards alternate left and right, connected to a central
-rail. On mobile it collapses to a single left rail.
+The timeline page is an illustrated SVG tree on a light sky background, with cards alternating left and right along the trunk. The home page uses a compact version.
+
 
 ## Design tokens
 

@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import ProjectCard from './ProjectCard.astro';
+import { tagStyle } from '../data/tags';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
@@ -16,14 +17,20 @@ const tags = [...new Set(projects.flatMap((project) => project.data.tags))].sort
     <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by tag">
       {
         tags.map((tag) => (
-          <button type="button" class="chip chip--filter" data-tag={tag} aria-pressed="false">
+          <button
+            type="button"
+            class="tag tag--filter"
+            data-tag={tag}
+            aria-pressed="false"
+            style={tagStyle(tag)}
+          >
             {tag}
           </button>
         ))
       }
       <button
         type="button"
-        class="chip chip--filter text-fg underline decoration-accent decoration-2 underline-offset-4"
+        class="text-sm font-bold text-fg underline decoration-accent decoration-2 underline-offset-4"
         data-clear
         hidden
       >

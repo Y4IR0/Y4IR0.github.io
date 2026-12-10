@@ -11,13 +11,6 @@ export interface Milestone {
   project?: string;
 }
 
-export const typeLabels: Record<MilestoneType, string> = {
-  education: 'Education',
-  project: 'Project',
-  career: 'Career',
-  milestone: 'Milestone',
-};
-
 export const timeline: Milestone[] = [
   {
     date: '2016-01-01',

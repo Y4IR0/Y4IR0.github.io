@@ -4,95 +4,27 @@ import { site } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-24 border-t border-line bg-deep">
-  <div class="wrap">
-    <div class="flex flex-col gap-8 border-b border-line py-14 md:flex-row md:items-end md:justify-between md:py-20">
-      <div>
-        <p class="eyebrow">Say hello</p>
-        <a href="/contact/" class="display mt-4 block text-[clamp(2rem,4.5vw,3.5rem)]">
-          Let's make something fun
-          <span class="text-accent" aria-hidden="true">↗</span>
-        </a>
-        <p class="mt-4 max-w-md text-sm leading-relaxed text-muted">
-          Gameplay systems, shaders, or the interface around them. I'm open to internships and
-          freelance work.
-        </p>
-      </div>
-      <a href="/contact/" class="btn btn--accent">
-        Get in touch
-      </a>
-    </div>
-
-    <div class="grid gap-8 py-10 sm:grid-cols-3">
-      <div>
-        <p class="mb-3 text-xs font-extrabold uppercase tracking-[0.14em] text-dim">Explore</p>
-        <ul class="space-y-2 text-sm font-semibold">
-          <li><a class="text-muted transition-colors hover:text-fg" href="/">Home</a></li>
-          <li><a class="text-muted transition-colors hover:text-fg" href="/projects/">Projects</a></li>
-          <li><a class="text-muted transition-colors hover:text-fg" href="/feed/">Feed</a></li>
-          <li><a class="text-muted transition-colors hover:text-fg" href="/timeline/">Timeline</a></li>
-          <li><a class="text-muted transition-colors hover:text-fg" href="/about/">About</a></li>
-          <li><a class="text-muted transition-colors hover:text-fg" href="/resume/">Resume</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <p class="mb-3 text-xs font-extrabold uppercase tracking-[0.14em] text-dim">Elsewhere</p>
-        <ul class="space-y-2 text-sm font-semibold">
-          {
-            site.socials.map((social) => (
-              <li>
-                <a
-                  class="text-muted transition-colors hover:text-fg"
-                  href={social.url}
-                  target="_blank"
-                  rel="me noopener noreferrer"
-                >
-                  {social.label}
-                </a>
-              </li>
-            ))
-          }
-          <li>
-            <a class="text-muted transition-colors hover:text-fg" href={`mailto:${site.email}`}>
-              Email
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <div>
-        <p class="mb-3 text-xs font-extrabold uppercase tracking-[0.14em] text-dim">Currently</p>
-        <p class="flex items-center gap-2 text-sm text-muted">
-          <span class="h-2 w-2 rounded-full bg-sea" aria-hidden="true"></span>
-          Open to work
-        </p>
-        <p class="mt-2 text-sm text-muted">{site.location}</p>
-        <p class="mt-1 text-sm text-muted">Local time <span id="local-time">--:--</span></p>
-      </div>
-    </div>
-
-    <div
-      class="flex flex-col gap-2 border-t border-line py-5 text-xs font-semibold text-dim sm:flex-row sm:items-center sm:justify-between"
-    >
-      <p>© {year} {site.name}</p>
-      <p>Built with Astro · Hosted on GitHub Pages · {site.domain}</p>
-    </div>
+<footer class="mt-20 border-t border-line bg-deep">
+  <div
+    class="wrap flex flex-col gap-3 py-6 text-xs font-semibold text-dim sm:flex-row sm:items-center sm:justify-between"
+  >
+    <p>© {year} {site.name}</p>
+    <nav class="flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Footer">
+      <a class="transition-colors hover:text-fg" href="/contact/">Contact</a>
+      <a class="transition-colors hover:text-fg" href="/resume/">Resume</a>
+      <a
+        class="transition-colors hover:text-fg"
+        href="https://github.com/Y4IR0"
+        target="_blank"
+        rel="me noopener noreferrer">GitHub</a
+      >
+      <a
+        class="transition-colors hover:text-fg"
+        href="https://yair0.itch.io/"
+        target="_blank"
+        rel="me noopener noreferrer">itch.io</a
+      >
+      <a class="transition-colors hover:text-fg" href={`mailto:${site.email}`}>Email</a>
+    </nav>
   </div>
 </footer>
-
-<script>
-  const clock = document.getElementById('local-time');
-
-  if (clock) {
-    const tick = () => {
-      clock.textContent = new Intl.DateTimeFormat('en-GB', {
-        hour: '2-digit',
-        minute: '2-digit',
-        timeZone: 'Europe/Amsterdam',
-      }).format(new Date());
-    };
-    tick();
-    setInterval(tick, 30_000);
-  }
-</script>

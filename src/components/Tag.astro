@@ -1,0 +1,12 @@
+---
+import { tagStyle } from '../data/tags';
+
+interface Props {
+  label: string;
+  class?: string;
+}
+
+const { label, class: className = '' } = Astro.props;
+---
+
+<span class={`tag ${className}`.trim()} style={tagStyle(label)}>{label}</span>

@@ -1,6 +1,7 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Tag from '../../components/Tag.astro';
 
 export async function getStaticPaths() {
   const posts = await getCollection('feed');
@@ -66,7 +67,7 @@ const monthValue = date.toISOString().slice(0, 7);
         <p class="mt-4 text-lg leading-relaxed text-muted">{summary}</p>
 
         <div class="tag-row mt-5">
-          {tags.map((tag) => <span class="chip">{tag}</span>)}
+          {tags.map((tag) => <Tag label={tag} />)}
         </div>
       </div>
     </header>

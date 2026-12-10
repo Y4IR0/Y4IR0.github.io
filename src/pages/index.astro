@@ -5,7 +5,8 @@ import OceanHero from '../components/OceanHero.astro';
 import ProjectExplorer from '../components/ProjectExplorer.astro';
 import FeedRow from '../components/FeedRow.astro';
 import SectionHead from '../components/SectionHead.astro';
-import Timeline from '../components/Timeline.astro';
+import TimelineCompact from '../components/TimelineCompact.astro';
+import Tag from '../components/Tag.astro';
 import { timeline } from '../data/timeline';
 
 const byDate = (a: { data: { date: Date } }, b: { data: { date: Date } }) =>
@@ -60,7 +61,7 @@ const milestones = timeline.slice(-4);
         href="/timeline/"
         linkLabel="Full timeline"
       />
-      <Timeline items={milestones} />
+      <TimelineCompact items={milestones} />
     </div>
   </section>
 
@@ -88,13 +89,9 @@ const milestones = timeline.slice(-4);
           </p>
         </div>
         <div class="mt-6 flex flex-wrap gap-2">
-          <span class="chip">Programming</span>
-          <span class="chip">Shader programming</span>
-          <span class="chip">C#</span>
-          <span class="chip">C++</span>
-          <span class="chip">Python</span>
-          <span class="chip">Lua</span>
-          <span class="chip">Unity</span>
+          {['Programming', 'Shader programming', 'C#', 'C++', 'Python', 'Lua', 'Unity'].map((tag) => (
+            <Tag label={tag} />
+          ))}
         </div>
         <a href="/about/" class="btn mt-7">More about me</a>
       </div>

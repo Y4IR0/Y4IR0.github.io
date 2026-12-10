@@ -1,0 +1,116 @@
+---
+import type { Milestone } from '../data/timeline';
+
+interface Props {
+  items: Milestone[];
+}
+
+const { items } = Astro.props;
+
+const sorted = [...items].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+
+const format = (iso: string) => {
+  const date = new Date(iso);
+  return {
+    label: date.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' }),
+    iso,
+  };
+};
+---
+
+<div class="tree-scene">
+  <svg class="tree-canopy" viewBox="0 0 560 260" aria-hidden="true">
+    <g fill="#8fbf6a" opacity="0.95">
+      <ellipse cx="190" cy="140" rx="120" ry="72"></ellipse>
+      <ellipse cx="330" cy="115" rx="110" ry="66"></ellipse>
+      <ellipse cx="430" cy="160" rx="80" ry="50"></ellipse>
+      <ellipse cx="110" cy="175" rx="80" ry="48"></ellipse>
+    </g>
+    <g fill="#a9d17d">
+      <ellipse cx="230" cy="85" rx="90" ry="52"></ellipse>
+      <ellipse cx="370" cy="70" rx="72" ry="42"></ellipse>
+      <ellipse cx="150" cy="100" rx="62" ry="40"></ellipse>
+    </g>
+    <g fill="#c2e095" opacity="0.9">
+      <ellipse cx="305" cy="55" rx="55" ry="30"></ellipse>
+      <ellipse cx="420" cy="110" rx="45" ry="26"></ellipse>
+    </g>
+    <g fill="none" stroke="#6f4f35" stroke-width="7" stroke-linecap="round" opacity="0.85">
+      <path d="M280 245C255 200 240 175 210 150"></path>
+      <path d="M280 245C305 195 330 175 365 155"></path>
+    </g>
+  </svg>
+
+  <svg class="tree-trunk" viewBox="0 0 120 1000" preserveAspectRatio="none" aria-hidden="true">
+    <path
+      d="M60 1000C48 860 78 700 56 540 34 380 74 220 62 0"
+      stroke="#6f4f35"
+      stroke-width="30"
+      fill="none"
+      stroke-linecap="round"></path>
+    <path
+      d="M60 1000C48 860 78 700 56 540 34 380 74 220 62 0"
+      stroke="#8a6748"
+      stroke-width="9"
+      fill="none"
+      stroke-linecap="round"
+      opacity="0.55"></path>
+    <path
+      d="M60 1000C28 966 4 962-20 982"
+      stroke="#6f4f35"
+      stroke-width="16"
+      fill="none"
+      stroke-linecap="round"></path>
+    <path
+      d="M60 1000C92 964 118 960 144 982"
+      stroke="#6f4f35"
+      stroke-width="16"
+      fill="none"
+      stroke-linecap="round"></path>
+  </svg>
+
+  <ol class="tree-list">
+    {
+      sorted.map((item, i) => {
+        const { label, iso } = format(item.date);
+        return (
+          <li class="tree-item" data-side={i % 2 === 0 ? 'left' : 'right'}>
+            <svg class="tree-branch" viewBox="0 0 72 90" aria-hidden="true">
+              <path d="M70 8C54 18 38 36 4 64" stroke="#6f4f35" stroke-width="7" fill="none" stroke-linecap="round" />
+              <path d="M31 46c-12-2-20-10-22-22 12 0 22 8 26 18Z" fill="#7fae5c" />
+              <path d="M24 56c-11 3-21 0-28-8 10-5 22-3 30 4Z" fill="#95bf6f" />
+            </svg>
+
+            <div class="tree-card">
+              <time datetime={iso}>{label}</time>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+              {item.project && (
+                <a class="tree-btn" href={`/projects/${item.project}/`}>
+                  View project <span aria-hidden="true">→</span>
+                </a>
+              )}
+            </div>
+          </li>
+        );
+      })
+    }
+  </ol>
+
+  <svg class="tree-ground" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 78C240 28 480 108 720 68 960 28 1200 48 1440 78V220H0Z" fill="#b6d68a"></path>
+    <path d="M0 128C300 88 600 158 900 118 1200 78 1320 108 1440 128V220H0Z" fill="#8fbf6a"></path>
+    <g stroke="#5f8a45" stroke-width="4" stroke-linecap="round">
+      <path d="M80 152l-8-28M92 154l8-30M300 122l-6-24M312 126l10-26M520 150l-8-28M534 152l8-30M760 118l-6-24M772 122l10-26M980 156l-8-28M992 158l8-30M1210 132l-6-24M1222 136l10-26M1360 160l-8-28M1372 162l8-30"></path>
+    </g>
+    <g fill="#ffc857">
+      <circle cx="180" cy="142" r="6"></circle>
+      <circle cx="640" cy="150" r="5"></circle>
+      <circle cx="1100" cy="146" r="6"></circle>
+    </g>
+    <g fill="#ff8b73">
+      <circle cx="420" cy="160" r="5"></circle>
+      <circle cx="1300" cy="154" r="4"></circle>
+    </g>
+  </svg>
+</div>

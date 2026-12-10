@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import Tag from './Tag.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -20,7 +21,7 @@ const { title, summary, tags } = project.data;
       <h3 class="font-display text-2xl font-semibold">{title}</h3>
       <p class="mt-2 text-sm leading-relaxed text-muted">{summary}</p>
       <div class="tag-row mt-auto pt-4">
-        {tags.map((tag) => <span class="chip">{tag}</span>)}
+        {tags.map((tag) => <Tag label={tag} />)}
       </div>
     </div>
   </a>

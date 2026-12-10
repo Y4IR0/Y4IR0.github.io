@@ -1,62 +1,57 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Timeline from '../components/Timeline.astro';
-import { timeline, typeLabels } from '../data/timeline';
-
-const sorted = [...timeline].sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
-const types = Object.entries(typeLabels) as [keyof typeof typeLabels, string][];
+import TimelineTree from '../components/TimelineTree.astro';
+import { timeline } from '../data/timeline';
 ---
 
 <BaseLayout
   title="Timeline"
   description="The path so far: first experiments at age 10, team projects at Saxion, and a current shader project."
 >
-  <section class="wrap py-14 md:py-20">
-    <p class="eyebrow">Timeline</p>
-    <div class="mt-4 grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
-      <h1 class="display text-[clamp(2.75rem,7vw,5rem)]">How I got here</h1>
-      <p class="text-base leading-relaxed text-muted lg:pb-2">
-        Not a CV. A map of the moments that changed what I make: education, shipped projects, and the
-        detours that ended up mattering.
-      </p>
-    </div>
+  <div class="sky-page relative overflow-hidden">
+    <section class="relative">
+      <div
+        class="pointer-events-none absolute right-[8%] top-12 h-24 w-24 rounded-full bg-[#ffd36e] shadow-[0_0_0_22px_rgba(255,211,110,0.2)]"
+        aria-hidden="true"
+      >
+      </div>
 
-    <div class="mt-7 flex flex-wrap items-center gap-3">
-      {
-        types.map(([type, label]) => (
-          <span class="flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-1.5">
-            <span
-              class="h-2.5 w-2.5 rounded-full"
-              style={`background: ${
-                type === 'education'
-                  ? '#4c8fd6'
-                  : type === 'project'
-                    ? '#ff6b4a'
-                    : type === 'career'
-                      ? '#2f8f8a'
-                      : '#ffc857'
-              }`}
-              aria-hidden="true"
-            />
-            <span class="text-xs font-bold text-muted">{label}</span>
-          </span>
-        ))
-      }
-    </div>
-  </section>
+      <svg
+        class="pointer-events-none absolute left-[4%] top-16 w-48 text-white/70 md:w-64"
+        viewBox="0 0 200 70"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <ellipse cx="62" cy="46" rx="46" ry="20"></ellipse>
+        <ellipse cx="108" cy="34" rx="52" ry="24"></ellipse>
+        <ellipse cx="154" cy="47" rx="40" ry="17"></ellipse>
+      </svg>
 
-  <section class="wrap pb-16 md:pb-24">
-    <h2 class="sr-only">Milestones</h2>
-    <Timeline items={sorted} />
-  </section>
+      <svg
+        class="pointer-events-none absolute right-[18%] top-48 w-32 text-white/50 md:w-44"
+        viewBox="0 0 200 70"
+        fill="currentColor"
+        aria-hidden="true"
+      >
+        <ellipse cx="62" cy="46" rx="46" ry="20"></ellipse>
+        <ellipse cx="108" cy="34" rx="52" ry="24"></ellipse>
+        <ellipse cx="154" cy="47" rx="40" ry="17"></ellipse>
+      </svg>
 
-  <section class="bg-surface py-12 md:py-16">
-    <div class="wrap flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
-      <p class="max-w-md text-base leading-relaxed text-muted">
-        The next entry is unwritten. If you're building something where I could own a system, I'd like
-        to hear about it.
-      </p>
-      <a href="/contact/" class="btn btn--accent">Get in touch <span aria-hidden="true">→</span></a>
-    </div>
-  </section>
+      <div class="wrap relative pb-4 pt-16 md:pt-24">
+        <p class="text-xs font-extrabold uppercase tracking-[0.12em] text-[#1f6f6a]">Timeline</p>
+        <h1 class="display mt-3 text-[#102e36] text-[clamp(2.75rem,7vw,5rem)]">How I got here</h1>
+        <p class="mt-4 max-w-xl text-base leading-relaxed text-[#3f5c60]">
+          Not a CV. A map of the moments that changed what I make: education, shipped projects, and
+          the detours that ended up mattering.
+        </p>
+      </div>
+    </section>
+
+    <section class="wrap" aria-label="Timeline milestones">
+      <h2 class="sr-only">Milestones</h2>
+    </section>
+
+    <TimelineTree items={timeline} />
+  </div>
 </BaseLayout>
